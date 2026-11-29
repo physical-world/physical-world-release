@@ -1,0 +1,19 @@
+# @package _global_
+# PushT LeWM: evaluation of the released model (python test.py pusht/lewm).
+defaults:
+  - /hydra
+  - /base
+  - /env/pusht
+  - /test
+  - /evaluation/pusht
+  - _self_
+
+checkpoint:
+  model: checkpoints/pusht/lewm/model.pth
+  config: checkpoints/pusht/lewm/model_config.yaml
+  decoder: checkpoints/pusht/lewm/decoder.pth
+
+planning:
+  search:
+    # Planning cost weight of the released results.
+    alpha: 1.0

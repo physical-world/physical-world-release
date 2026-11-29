@@ -1,0 +1,19 @@
+# @package _global_
+# Released Reacher collection: damping-only dynamics, IID uniform controls.
+defaults:
+  - /hydra
+  - _self_
+
+output: logs/collection/reacher.zarr
+# null collects every dynamics row and every episode of a row.
+dynamics_ids: null
+episode_indices: null
+episodes_per_dynamics: 20
+length: 100
+image_size: 224
+n_dynamics: 150
+seed: 3073
+# Shift of the dynamics index in the episode seeds; nonzero avoids reusing this collection's seeds.
+seed_index_offset: 0
+# Processes that simulate episodes; 0 simulates in the main process.
+workers: 0

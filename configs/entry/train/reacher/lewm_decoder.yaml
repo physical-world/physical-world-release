@@ -1,0 +1,15 @@
+# @package _global_
+# Reacher LeWM CLS decoder: training configuration (python train.py reacher/lewm_decoder).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /method/lewm_decoder
+  - /trainer/lewm_decoder
+  - _self_
+
+training:
+  epochs: 10
+  frozen_model:
+    model: checkpoints/reacher/lewm/model.pth
+    config: checkpoints/reacher/lewm/model_config.yaml

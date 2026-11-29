@@ -1,0 +1,19 @@
+# @package _global_
+# PushT LeWM PhysiCalWorld: training configuration (python train.py pusht/lewm_physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/pusht
+  - /training/context_donors/pusht
+  - /method/lewm_physical_world
+  - /trainer/lewm
+  - _self_
+
+model_cfg:
+  proprio:
+    emb_dim: 10
+    tubelet_size: 1
+    loss_weight: 0.5
+
+training:
+  epochs: 10

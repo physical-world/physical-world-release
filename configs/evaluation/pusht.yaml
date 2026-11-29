@@ -1,0 +1,63 @@
+# @package _global_
+# PushT: the evaluation protocols of every model, composed by the evaluation configurations
+# (configs/entry/test/pusht/*.yaml); the values shared by every environment are in configs/evaluation/common.yaml.
+defaults:
+  - /evaluation/common
+  - /context/pusht
+  - _self_
+
+# Context clips of the evaluation: their donors.
+context:
+  eval:
+    min_episode_length_steps: 60
+
+# Evaluation targets (physicalworld/evaluation/targets.py).
+sampling:
+  target:
+    nonplanning: &target
+      # The goal is goal_horizon_tokens tokens after the start, so an episode needs
+      # goal_horizon_tokens x frameskip + 1 steps.
+      goal_horizon_tokens: 3
+      # Nontrivial targets: the block moves at least this far or turns at least this much from the start.
+      # As released, these equal the success thresholds of planning.task.
+      filter_nontrivial_targets: true
+      nontrivial_min_block_displacement_px: 20.0
+      nontrivial_min_block_angle_rad: 0.3490658503988659
+    planning: *target
+
+# Next-frame and rollout protocols (physicalworld/evaluation/nonplanning.py).
+nonplanning:
+  # Segmentation labels after remapping the recorded masks.
+  classes: {background: 0, block: 1, agent: 2}
+  # Class label of each recorded mask label; the recordings label the background with 0 and 1.
+  recorded_mask_labels: [0, 0, 1, 2]
+  # As released: teacher forcing averages batches, rollouts average steps, IoU averages windows.
+  pooled: false
+  windows_per_episode: 2
+  rollout_initial_frames:
+    fixed_horizon: 1
+
+# Planning search and task (physicalworld/planning/).
+planning:
+  # PushT closed-loop CEM: three rounds of five world-model tokens, as in DINO-WM.
+  # The plan seed of the released results; the other environments use the shared one.
+  seed: 99
+  search:
+    rounds: 3
+    horizon_tokens: 5
+    num_samples: 300
+    topk: 30
+    opt_steps: 30
+    # Weight of the proprioceptive term of the goal cost; every PushT experiment sets its own.
+    alpha: ???
+    # Candidates scored per model call; null: all at once. It changes floating-point results on the GPU only.
+    chunk_size: null
+    check_before_first_round: true
+    group_by: null
+  task:
+    # Pixels per proposal unit.
+    action_scale_px: 100.0
+    # Success: agent and block xy together within 20 px, block angle within pi/9 (20 degrees).
+    success_position_threshold_px: 20.0
+    success_angle_threshold_rad: 0.3490658503988659
+    video_fps: 10

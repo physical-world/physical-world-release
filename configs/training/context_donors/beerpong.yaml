@@ -1,0 +1,12 @@
+# @package _global_
+# BeerPong: the Context clips of training and their donors, composed by the training configurations of
+# the models that take clips; the evaluation donors are in configs/evaluation/beerpong.yaml.
+defaults:
+  - /context/beerpong
+  - _self_
+
+context:
+  train:
+    min_episode_length_steps: 180
+    # Whether a target's donor is its own episode, outside the training window.
+    same_episode: false

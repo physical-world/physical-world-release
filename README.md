@@ -61,13 +61,16 @@ bash data/untar_from_hf.sh
 
 To collect datasets from scratch:
 ```bash
-pixi run python -m env.collect.pusht --config-name pusht
+pixi run python -m tools.collect.pusht
 ```
-Replace `pusht` with `reacher`, `beerpong`, or `fetch_slide` (append `_smoke` for a fast test run).
+Replace `pusht` with `reacher`, `beerpong`, or `fetch_slide` (add `--config-name <environment>/smoke` for a fast test run).
 
 ## Training
 
-Training configurations are managed via Hydra under `conf/`. Checkpoints and resolved configurations are saved under `logs/`.
+Training configurations are managed via Hydra under `configs/`. Checkpoints and resolved configurations are saved under `logs/train/`.
+
+For visualization, you can train the image decoder of a DINO-WM model from scratch with `training.decoder_checkpoint=null` or copy an existing one, by default the released Vanilla decoder (`training.decoder_checkpoint=checkpoints/<environment>/vanilla/model.pth`).
+Note that TSWM and LeWM can not share decoder with other models.
 
 ### DINO-WM Family
 
@@ -77,122 +80,107 @@ PhysiCalWorld models are trained end-to-end using only the latent prediction los
 
 ```bash
 # Push-T (default)
-pixi run python launch.py --config-name train_pusht_context
+pixi run python train.py pusht/physical_world
 ```
 
-To train on other environments, change the config to `train_reacher_context`, `train_fetch_slide_context`, or `train_beerpong_context`.
+To train on other environments, change the config to `reacher/physical_world`, `fetch_slide/physical_world`, or `beerpong/physical_world`.
 
 #### Estimated Physics (Two-Stage Baseline)
 
 Unlike PhysiCalWorld, which infers physics implicitly via in-context prompt tokens, **Estimated Physics** decouples system identification into an explicit two-stage pipeline:
 1. **Stage 1 (Privileged Physics World Model)**: An action-conditioned world model trained with ground-truth physical parameters (e.g., mass, friction, damping).
 2. **Stage 2 (Physical Parameter Estimator)**: A standalone regression model supervised by ground-truth physics labels that predicts physical parameters from context clips.
-3. **Inference Pipeline**: During test-time evaluation, the trained Estimator infers physical parameters on the fly, feeding them directly into the Privileged Physics world model (`--conditioning estimated`).
+3. **Inference Pipeline**: During test-time evaluation, the trained Estimator infers physical parameters on the fly, feeding them directly into the Privileged Physics world model (`<environment>/estimated_physics`).
 
 ```bash
 # Step 1: Train privileged physics world model (Push-T)
-pixi run python launch.py --config-name train_privileged_physics
+pixi run python train.py pusht/privileged_physics
 
 # Step 2: Train physical parameter estimator (Push-T)
-pixi run python estimator_launch.py --config-name estimator
+pixi run python train.py pusht/estimator
 ```
 
 To train on other environments:
-- **Step 1 (World Model)**: replace `--config-name train_privileged_physics` with `train_reacher_privileged_physics`, `train_fetch_slide_privileged_physics`, or `train_beerpong_privileged_physics`.
-- **Step 2 (Estimator)**: replace `--config-name estimator` with `estimator_reacher`, `estimator_fetch_slide`, or `estimator_beerpong`.
+- **Step 1 (World Model)**: replace `pusht/privileged_physics` with `reacher/privileged_physics`, `fetch_slide/privileged_physics`, or `beerpong/privileged_physics`.
+- **Step 2 (Estimator)**: replace `pusht/estimator` with `reacher/estimator`, `fetch_slide/estimator`, or `beerpong/estimator`.
 
 #### Other Baselines
 
 ```bash
 # Trajectory-Straightened World Model (TSWM)
-pixi run python launch.py --config-name train_tswm
+pixi run python train.py pusht/tswm
 
 # DINO-WM (no physics conditioning)
-pixi run python launch.py 'assets@_global_=pusht_vanilla' training=pusht
+pixi run python train.py pusht/vanilla
 
 # Long History Baseline (concatenates extended observation frames)
-pixi run python launch.py 'assets@_global_=pusht_long_history' training=pusht_long_history
+pixi run python train.py pusht/long_history
 
 # Prefix Context Baseline (prepends context frames into sequence input)
-pixi run python launch.py --config-name train_prefix_context
+pixi run python train.py pusht/prefix_context
 ```
 
-To train baselines on other environments, replace `pusht` with the target environment name (e.g., `train_reacher_tswm`, `'assets@_global_=reacher_vanilla' training=reacher`).
+To train baselines on other environments, replace `pusht` with the target environment name (e.g., `reacher/tswm`, `reacher/vanilla`).
 
 ### LeWM Family
 
 ```bash
 # LeWM baseline (Push-T)
-pixi run python lewm_launch.py assets=pusht_lewm
+pixi run python train.py pusht/lewm
 
 # LeWM + In-Context conditioning (Push-T)
-pixi run python lewm_launch.py assets=pusht_lewm_context
+pixi run python train.py pusht/lewm_physical_world
 
 # Auxiliary: Train the LeWM Image Decoder (with frozen JEPA weights)
-pixi run python lewm_decoder_launch.py assets=pusht_lewm
+pixi run python train.py pusht/lewm_decoder
 ```
 
-To train on other environments, change `assets=pusht_lewm` to `reacher_lewm`, `fetch_slide_lewm`, or `beerpong_tc_lewm`.
+To train on other environments, change `pusht/lewm` to `reacher/lewm`, `fetch_slide/lewm`, or `beerpong/tc_lewm`.
 
-*Note: The decoder script loads the released LeWM model and architecture config from `checkpoints/<environment>/lewm/`. To use your own trained model, override `assets.checkpoint` and `assets.checkpoint_config`.*
+*Note: The decoder configuration loads the released LeWM model and architecture config from `checkpoints/<environment>/lewm/`. To use your own trained model, override `training.frozen_model.model` and `training.frozen_model.config`.*
 
 ## Prediction and Planning
 
-`--workflow nonplanning` evaluates next-frame prediction and open-loop rollout (PSNR, SSIM, LPIPS, IoU); `--workflow planning` reports the success rate over 75 planning tasks, each defined by a start image and a goal image.
+`workflow=nonplanning` evaluates next-frame prediction and open-loop rollout (PSNR, SSIM, LPIPS, IoU); `workflow=planning` reports the success rate over 75 planning tasks, each defined by a start image and a goal image.
 
-### DINO-WM Family
 ```bash
-pixi run python dinowm_based_evaluate.py --environment pusht --conditioning context --workflow nonplanning
-pixi run python dinowm_based_evaluate.py --environment pusht --conditioning context --workflow planning
+pixi run python test.py pusht/physical_world workflow=nonplanning
+pixi run python test.py pusht/physical_world workflow=planning
 ```
 
 **Options:**
-- `--environment`: `pusht` (default), `reacher`, `fetch_slide`, `beerpong`
-- `--conditioning`: `privileged_physics` (default), `context` (Ours), `estimated`, `prefix_context`, `tswm` (TS-WM), `vanilla`
-- `--inspection`: Fast 1-episode smoke test with reduced search budget
-- `--num-targets`: Number of evaluation episodes (default: 75, seed: 42)
-- `--target-manifest` / `--ctx-manifest`: Replay exact episode selections from a JSON manifest (the paper's are in [`reproduce/`](reproduce))
+- `<environment>`: `pusht`, `reacher`, `fetch_slide`, `beerpong`
+- `<method>`: `physical_world` (Ours), `vanilla`, `privileged_physics`, `estimated_physics`, `prefix_context`, `long_history`, `tswm` (TS-WM), `lewm`, `lewm_physical_world` (`tc_lewm` and `tc_lewm_physical_world` on BeerPong)
+- `inspection=true`: Fast 1-episode smoke test with reduced search budget
+- `sampling.num_targets=<n>`: Number of evaluation episodes (default: 75, seed: 42)
+- `target_manifest=<path>` / `context_manifest=<path>`: Replay exact episode selections from a JSON manifest (the paper's are in [`reproduce/`](reproduce))
 
-Results, metrics (`*.json`), and rollout videos are saved under `logs/<conditioning>/<timestamp>/`.
-
-#### Long History
-Long History use different launch scripts `eval_pusht.py` (Push-T) and `eval_visual.py` (Reacher, FetchSlide, BeerPong):
-```bash
-pixi run python eval_pusht.py --config-name eval_pusht_long_history phase=nonplanning
-pixi run python eval_visual.py --config-name eval_reacher_long_history phase=planning
-```
-Use `eval_<environment>_long_history` and set `phase=nonplanning|planning`. Results are saved under `logs/<timestamp>/`.
-
-### LeWM Family
-```bash
-pixi run python lewm_based_evaluate.py --environment pusht --method lewm_context --workflow nonplanning
-```
-Use `--method lewm` or `lewm_context` (`tc_lewm` or `tc_lewm_context` on BeerPong) and `--workflow nonplanning|planning`. Results are saved under `logs/<method>/<environment>/<timestamp>/`.
+Results, metrics (`*.json`), and rollout videos are saved under `logs/test/<environment>/<method>/<timestamp>/`.
 
 ### Reproducing Paper Results
 Evaluation samples its targets and context clips from a seed by default. To evaluate on the paper's targets and contexts, pass the manifests in [`reproduce/`](reproduce); see [`reproduce/README.md`](reproduce/README.md).
 
 ### Your Own Checkpoints
-Evaluation reads checkpoints through `conf/assets/<environment>_<method>.yaml`. To evaluate your own model, point `checkpoint` and `checkpoint_config` in that file to your checkpoint and its saved model configuration; for a run trained with `launch.py`, these are `logs/<run>/model_<epoch>.pth` and `logs/<run>/model_config.yaml`.
+Evaluation reads checkpoints through `configs/entry/test/<environment>/<method>.yaml`. To evaluate your own model, pass `checkpoint.model=<run>/model_<epoch>.pth checkpoint.config=<run>/model_config.yaml`, where `<run>` is its directory under `logs/train/`.
 
 ## Analysis
 
-Scripts and notebooks to reproduce paper figures. The plotting notebooks for physics extrapolation, descriptor similarity and planning success thresholds read the paper's summary data in [`analysis/paper_data/`](analysis/paper_data) by default; to plot your own results, point them to the outputs of the commands below.
+Scripts and notebooks to reproduce paper figures. The plotting notebooks for physics extrapolation, descriptor similarity and planning success thresholds read the paper's summary data in [`tools/analysis/paper_data/`](tools/analysis/paper_data) by default; to plot your own results, point them to the outputs of the commands below.
 
 - **Physics Extrapolation**:
   ```bash
-  pixi run python -m analysis.reacher_extrapolation --config conf/analysis/reacher_extrapolation.json --output logs/extrapolation
-  pixi run python -m analysis.reacher_extrapolation --summarize --results logs/extrapolation --output logs/extrapolation_summary
+  pixi run python -m tools.analysis.reacher_extrapolation --config configs/analysis/reacher_extrapolation.json --output logs/extrapolation
+  pixi run python -m tools.analysis.reacher_extrapolation --summarize --results logs/extrapolation --output logs/extrapolation_summary
   ```
-  Plot via [`analysis/reacher_extrapolation.ipynb`](analysis/reacher_extrapolation.ipynb).
+  Plot via [`tools/analysis/reacher_extrapolation.ipynb`](tools/analysis/reacher_extrapolation.ipynb).
 
 - **Descriptor Similarity**:
   ```bash
-  pixi run python -m analysis.context_similarity --output logs/similarity
+  pixi run python -m tools.analysis.context_similarity --output logs/similarity
   ```
-  Uses the collection in `data/analysis/pusht_context`; to collect a new one, run `pixi run python -m env.collect.pusht_context` and pass `--collection logs/collection/pusht_context`. Plot via [`analysis/context_similarity.ipynb`](analysis/context_similarity.ipynb).
+  Uses the collection in `data/analysis/pusht_context`; to collect a new one, run `pixi run python -m tools.collect.pusht_context` and pass `--collection logs/collection/pusht_context`. Plot via [`tools/analysis/context_similarity.ipynb`](tools/analysis/context_similarity.ipynb).
 
-- **Planning Success Thresholds**: You need to collect the `planning/0_result_planning.json` of each planning run into one directory, with one folder per environment and method (method names as in `conf/analysis/success_thresholds.json`; all nine methods for Reacher and FetchSlide):
+- **Planning Success Thresholds**: You need to collect the `planning/0_result_planning.json` of each planning run into one directory, with one folder per environment and method (method names as in `configs/analysis/success_thresholds.json`; all nine methods for Reacher and FetchSlide):
   ```
   <results>/reacher/context/0_result_planning.json
   <results>/fetch_slide/vanilla/0_result_planning.json
@@ -200,24 +188,29 @@ Scripts and notebooks to reproduce paper figures. The plotting notebooks for phy
   ```
   The script then computes each method's planning success rate across error tolerances (0–30° for Reacher, 0–10 cm for FetchSlide) and writes the curves to `curves.json`:
   ```bash
-  pixi run python -m analysis.success_thresholds --results <results> --output logs/thresholds
+  pixi run python -m tools.analysis.success_thresholds --results <results> --output logs/thresholds
   ```
-  Plot via [`analysis/success_thresholds.ipynb`](analysis/success_thresholds.ipynb).
+  Plot via [`tools/analysis/success_thresholds.ipynb`](tools/analysis/success_thresholds.ipynb).
 
 - **Inference & Planning Efficiency**:
   ```bash
-  pixi run python -m analysis.inference_efficiency --output logs/inference
-  pixi run python -m analysis.inference_efficiency --planning --config conf/analysis/planning_efficiency.json --output logs/planning
+  pixi run python -m tools.analysis.inference_efficiency --output logs/inference
+  pixi run python -m tools.analysis.inference_efficiency --planning --config configs/analysis/planning_efficiency.json --output logs/planning
   ```
-  Plot via [`analysis/inference_efficiency.ipynb`](analysis/inference_efficiency.ipynb).
+  Plot via [`tools/analysis/inference_efficiency.ipynb`](tools/analysis/inference_efficiency.ipynb).
 
-Dataset browser: open [`analysis/dataset_preview.ipynb`](analysis/dataset_preview.ipynb).
+Dataset browser: open [`tools/analysis/dataset_preview.ipynb`](tools/analysis/dataset_preview.ipynb).
 
 
 
 ## Citation
 
 ```bibtex
-
+@article{luo2026physicalworld,
+  title={PhysiCalWorld: In-Context Physics Calibration for World Models},
+  author={Luo, Yunhao and He, Wentao and Dai, Yinpei and Nam, Hyelin and Fu, Hongze and Chai, Joyce and Fazeli, Nima and Park, Jeong Joon},
+  journal={arXiv preprint arXiv:2610.30125},
+  year={2026}
+}
 ```
 

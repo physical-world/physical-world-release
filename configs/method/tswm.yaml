@@ -1,0 +1,26 @@
+# @package _global_
+# TSWM: DINO-WM with a trained channel projector and the temporal-straightening loss.
+defaults:
+  - /method/dinowm_base
+  - _self_
+
+model_cfg:
+  method: tswm
+  action_encoder:
+    use_layernorm: true
+  encoder:
+    agg_mlp_hidden_dim: 512
+    agg_out_dim: 128
+    projector_layers:
+      - kernel_size: 3
+        stride: 1
+        padding: 1
+        in_dim: 384
+        out_dim: 192
+      - kernel_size: 3
+        stride: 1
+        padding: 1
+        in_dim: 192
+        out_dim: 8
+  # Weight of the curvature loss of the aggregated latents.
+  straighten_scale: 0.1

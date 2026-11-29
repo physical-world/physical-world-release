@@ -1,0 +1,15 @@
+# @package _global_
+# FetchSlide Prefix Context: training configuration (python train.py fetch_slide/prefix_context).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /training/context_donors/fetch_slide
+  - /method/prefix_context
+  - /trainer/dinowm
+  - _self_
+
+training:
+  epochs: 5
+  batch_size: 48
+  gradient_accumulation_steps: 1

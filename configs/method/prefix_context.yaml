@@ -1,0 +1,11 @@
+# @package _global_
+# Prefix Context: DINO-WM whose predictor reads the Context clip's frames before the history.
+defaults:
+  - /method/dinowm_base
+  - _self_
+
+model_cfg:
+  method: prefix_context
+  context:
+    frames: ${context.frames}
+    min_frames: null

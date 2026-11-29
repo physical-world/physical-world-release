@@ -1,0 +1,51 @@
+# @package _global_
+# Reacher: the evaluation protocols of every model, composed by the evaluation configurations
+# (configs/entry/test/reacher/*.yaml); the values shared by every environment are in configs/evaluation/common.yaml.
+defaults:
+  - /evaluation/common
+  - /context/reacher
+  - _self_
+
+# Context clips of the evaluation: their donors.
+context:
+  eval:
+    min_episode_length_steps: 60
+
+# Evaluation targets (physicalworld/evaluation/targets.py).
+sampling:
+  target:
+    nonplanning: &target
+      # The goal is goal_horizon_tokens tokens after the start, so an episode needs
+      # goal_horizon_tokens x frameskip + 1 steps.
+      goal_horizon_tokens: 5
+    planning: *target
+
+# Next-frame and rollout protocols (physicalworld/evaluation/nonplanning.py).
+nonplanning:
+  classes: {background: 0, link1: 1, link2: 2}
+  # Teacher forcing weights batches by size; IoU pools pixel counts; rollout image metrics pool the sequence.
+  pooled: true
+  rollout_initial_frames:
+    fixed_horizon: 1
+
+# Planning search and task (physicalworld/planning/).
+planning:
+  # Reacher closed-loop CEM: three rounds of five world-model tokens.
+  search:
+    rounds: 3
+    horizon_tokens: 5
+    num_samples: 300
+    topk: 30
+    opt_steps: 30
+    # Weight of the proprioceptive term of the goal cost.
+    alpha: 0
+    # Candidates scored per model call; null: all at once. It changes floating-point results on the GPU only.
+    chunk_size: 16
+    check_before_first_round: false
+    group_by: null
+  task:
+    # Normalized torque limits.
+    control_low: -1.0
+    control_high: 1.0
+    success_threshold_deg: 10.0
+    video_fps: 25

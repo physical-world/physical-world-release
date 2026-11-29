@@ -1,0 +1,8 @@
+# @package _global_
+# Vanilla DINO-WM.
+defaults:
+  - /method/dinowm_base
+  - _self_
+
+model_cfg:
+  method: vanilla

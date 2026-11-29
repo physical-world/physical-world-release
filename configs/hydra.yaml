@@ -1,0 +1,14 @@
+# @package _global_
+# Hydra settings of every entry configuration (collection, training and evaluation): no Hydra logging, no
+# output directory, and paths relative to the repository.
+defaults:
+  - override /hydra/job_logging: disabled
+  - override /hydra/hydra_logging: disabled
+  - _self_
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

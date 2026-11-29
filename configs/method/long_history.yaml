@@ -1,0 +1,11 @@
+# @package _global_
+# Long History: DINO-WM with a history of num_hist frames, padded at the episode start.
+defaults:
+  - /method/dinowm_base
+  - _self_
+
+model_cfg:
+  method: long_history
+  num_hist: 15
+  # Windows are placed as Vanilla's windows of this many frames; their history extends back to num_hist.
+  window_frames: 4

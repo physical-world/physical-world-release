@@ -1,0 +1,12 @@
+# @package _global_
+# FetchSlide Privileged Physics: training configuration (python train.py fetch_slide/privileged_physics).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /method/privileged_physics
+  - /trainer/dinowm
+  - _self_
+
+training:
+  epochs: 5

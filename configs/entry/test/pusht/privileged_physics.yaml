@@ -1,0 +1,19 @@
+# @package _global_
+# PushT Privileged Physics: evaluation of the released model (python test.py pusht/privileged_physics).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/pusht
+  - /test
+  - /evaluation/pusht
+  - _self_
+
+checkpoint:
+  model: checkpoints/pusht/privileged_physics/model.pth
+  config: checkpoints/pusht/privileged_physics/model_config.yaml
+
+planning:
+  search:
+    # Planning cost weight of the released results.
+    alpha: 0.494928957244

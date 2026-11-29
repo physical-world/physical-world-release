@@ -1,0 +1,14 @@
+# @package _global_
+# Reacher TSWM: evaluation of the released model (python test.py reacher/tswm).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/reacher
+  - /test
+  - /evaluation/reacher
+  - _self_
+
+checkpoint:
+  model: checkpoints/reacher/tswm/model.pth
+  config: checkpoints/reacher/tswm/model_config.yaml

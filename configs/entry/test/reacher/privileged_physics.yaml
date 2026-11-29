@@ -1,0 +1,14 @@
+# @package _global_
+# Reacher Privileged Physics: evaluation of the released model (python test.py reacher/privileged_physics).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/reacher
+  - /test
+  - /evaluation/reacher
+  - _self_
+
+checkpoint:
+  model: checkpoints/reacher/privileged_physics/model.pth
+  config: checkpoints/reacher/privileged_physics/model_config.yaml

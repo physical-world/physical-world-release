@@ -1,0 +1,12 @@
+# @package _global_
+# LeWM PhysiCalWorld: LeWM conditioned on the token of an encoded Context clip.
+defaults:
+  - /method/lewm_base
+  - /method/context_encoder
+  - _self_
+
+model_cfg:
+  method: lewm_physical_world
+  context:
+    frames: ${context.frames}
+    min_frames: null

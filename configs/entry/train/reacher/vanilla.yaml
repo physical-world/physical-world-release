@@ -1,0 +1,12 @@
+# @package _global_
+# Reacher Vanilla: training configuration (python train.py reacher/vanilla).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /method/vanilla
+  - /trainer/dinowm
+  - _self_
+
+training:
+  epochs: 20

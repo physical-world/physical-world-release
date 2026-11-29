@@ -1,0 +1,15 @@
+# @package _global_
+# BeerPong LeWM CLS decoder: training configuration (python train.py beerpong/lewm_decoder).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /method/lewm_decoder
+  - /trainer/lewm_decoder
+  - _self_
+
+training:
+  epochs: 10
+  frozen_model:
+    model: checkpoints/beerpong/tc_lewm/model.pth
+    config: checkpoints/beerpong/tc_lewm/model_config.yaml

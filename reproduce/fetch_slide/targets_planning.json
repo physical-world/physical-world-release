@@ -3,14 +3,10 @@
   "environment": "fetch_slide",
   "protocol": {
     "frameskip": 5,
-    "minimum_episode_length": 20,
-    "required_terminal_reason": "settled",
-    "retraction_protocol": "fetch_slide_wthe.retraction.v3",
+    "min_episode_length_steps": 20,
     "tail_alignment_limit_m": 0.001
   },
   "split": "validation",
-  "split_identity": "d2565b1f3d0e28c530e3e8c54ea0ac3bf9bafc364d269d66f2e88dae2e21d4b4",
-  "target_set_hash": "b64c1312a236475c0281375d3837e9b2b9aea85b1ee3da7a0a3cf3ea9e904d74",
   "targets": [
     {
       "current_row": 0,

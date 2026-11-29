@@ -1,0 +1,14 @@
+# @package _global_
+# BeerPong TC-LeWM: training configuration (python train.py beerpong/tc_lewm).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /method/lewm
+  - /trainer/lewm
+  - _self_
+
+training:
+  epochs: 5
+  sigreg:
+    temporally_centered: true

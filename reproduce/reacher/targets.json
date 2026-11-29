@@ -3,13 +3,9 @@
   "environment": "reacher",
   "protocol": {
     "frameskip": 5,
-    "goal_H": 5,
-    "minimum_episode_length": 26,
-    "planning_num_hist": 1
+    "goal_horizon_tokens": 5
   },
   "split": "validation",
-  "split_identity": "fe0925fa7d86e2fd0e9eb6ab442c6de767bea05a0c1e0488904bba5893ab5e46",
-  "target_set_hash": "7b407456ebf0607ca6a075aac6569d34afb34aa0417fe0d19d68be85fcbce0a1",
   "targets": [
     {
       "current_row": 1,
@@ -31,9 +27,7 @@
       "history_rows": [
         1
       ],
-      "offset": 1,
-      "source_episode": 2700,
-      "validation_episode": 0
+      "source_episode": 2700
     },
     {
       "current_row": 63,
@@ -55,9 +49,7 @@
       "history_rows": [
         63
       ],
-      "offset": 63,
-      "source_episode": 2717,
-      "validation_episode": 17
+      "source_episode": 2717
     },
     {
       "current_row": 59,
@@ -79,9 +71,7 @@
       "history_rows": [
         59
       ],
-      "offset": 59,
-      "source_episode": 2715,
-      "validation_episode": 15
+      "source_episode": 2715
     },
     {
       "current_row": 20,
@@ -103,9 +93,7 @@
       "history_rows": [
         20
       ],
-      "offset": 20,
-      "source_episode": 2701,
-      "validation_episode": 1
+      "source_episode": 2701
     },
     {
       "current_row": 32,
@@ -127,9 +115,7 @@
       "history_rows": [
         32
       ],
-      "offset": 32,
-      "source_episode": 2708,
-      "validation_episode": 8
+      "source_episode": 2708
     },
     {
       "current_row": 3,
@@ -151,9 +137,7 @@
       "history_rows": [
         3
       ],
-      "offset": 3,
-      "source_episode": 2737,
-      "validation_episode": 37
+      "source_episode": 2737
     },
     {
       "current_row": 59,
@@ -175,9 +159,7 @@
       "history_rows": [
         59
       ],
-      "offset": 59,
-      "source_episode": 2721,
-      "validation_episode": 21
+      "source_episode": 2721
     },
     {
       "current_row": 13,
@@ -199,9 +181,7 @@
       "history_rows": [
         13
       ],
-      "offset": 13,
-      "source_episode": 2725,
-      "validation_episode": 25
+      "source_episode": 2725
     },
     {
       "current_row": 8,
@@ -223,9 +203,7 @@
       "history_rows": [
         8
       ],
-      "offset": 8,
-      "source_episode": 2720,
-      "validation_episode": 20
+      "source_episode": 2720
     },
     {
       "current_row": 52,
@@ -247,9 +225,7 @@
       "history_rows": [
         52
       ],
-      "offset": 52,
-      "source_episode": 2730,
-      "validation_episode": 30
+      "source_episode": 2730
     },
     {
       "current_row": 62,
@@ -271,9 +247,7 @@
       "history_rows": [
         62
       ],
-      "offset": 62,
-      "source_episode": 2753,
-      "validation_episode": 53
+      "source_episode": 2753
     },
     {
       "current_row": 17,
@@ -295,9 +269,7 @@
       "history_rows": [
         17
       ],
-      "offset": 17,
-      "source_episode": 2755,
-      "validation_episode": 55
+      "source_episode": 2755
     },
     {
       "current_row": 43,
@@ -319,9 +291,7 @@
       "history_rows": [
         43
       ],
-      "offset": 43,
-      "source_episode": 2744,
-      "validation_episode": 44
+      "source_episode": 2744
     },
     {
       "current_row": 33,
@@ -343,9 +313,7 @@
       "history_rows": [
         33
       ],
-      "offset": 33,
-      "source_episode": 2748,
-      "validation_episode": 48
+      "source_episode": 2748
     },
     {
       "current_row": 73,
@@ -367,9 +335,7 @@
       "history_rows": [
         73
       ],
-      "offset": 73,
-      "source_episode": 2749,
-      "validation_episode": 49
+      "source_episode": 2749
     },
     {
       "current_row": 28,
@@ -391,9 +357,7 @@
       "history_rows": [
         28
       ],
-      "offset": 28,
-      "source_episode": 2765,
-      "validation_episode": 65
+      "source_episode": 2765
     },
     {
       "current_row": 14,
@@ -415,9 +379,7 @@
       "history_rows": [
         14
       ],
-      "offset": 14,
-      "source_episode": 2762,
-      "validation_episode": 62
+      "source_episode": 2762
     },
     {
       "current_row": 44,
@@ -439,9 +401,7 @@
       "history_rows": [
         44
       ],
-      "offset": 44,
-      "source_episode": 2770,
-      "validation_episode": 70
+      "source_episode": 2770
     },
     {
       "current_row": 64,
@@ -463,9 +423,7 @@
       "history_rows": [
         64
       ],
-      "offset": 64,
-      "source_episode": 2779,
-      "validation_episode": 79
+      "source_episode": 2779
     },
     {
       "current_row": 70,
@@ -487,9 +445,7 @@
       "history_rows": [
         70
       ],
-      "offset": 70,
-      "source_episode": 2760,
-      "validation_episode": 60
+      "source_episode": 2760
     },
     {
       "current_row": 27,
@@ -511,9 +467,7 @@
       "history_rows": [
         27
       ],
-      "offset": 27,
-      "source_episode": 2783,
-      "validation_episode": 83
+      "source_episode": 2783
     },
     {
       "current_row": 6,
@@ -535,9 +489,7 @@
       "history_rows": [
         6
       ],
-      "offset": 6,
-      "source_episode": 2793,
-      "validation_episode": 93
+      "source_episode": 2793
     },
     {
       "current_row": 72,
@@ -559,9 +511,7 @@
       "history_rows": [
         72
       ],
-      "offset": 72,
-      "source_episode": 2785,
-      "validation_episode": 85
+      "source_episode": 2785
     },
     {
       "current_row": 71,
@@ -583,9 +533,7 @@
       "history_rows": [
         71
       ],
-      "offset": 71,
-      "source_episode": 2786,
-      "validation_episode": 86
+      "source_episode": 2786
     },
     {
       "current_row": 11,
@@ -607,9 +555,7 @@
       "history_rows": [
         11
       ],
-      "offset": 11,
-      "source_episode": 2781,
-      "validation_episode": 81
+      "source_episode": 2781
     },
     {
       "current_row": 13,
@@ -631,9 +577,7 @@
       "history_rows": [
         13
       ],
-      "offset": 13,
-      "source_episode": 2813,
-      "validation_episode": 113
+      "source_episode": 2813
     },
     {
       "current_row": 26,
@@ -655,9 +599,7 @@
       "history_rows": [
         26
       ],
-      "offset": 26,
-      "source_episode": 2819,
-      "validation_episode": 119
+      "source_episode": 2819
     },
     {
       "current_row": 8,
@@ -679,9 +621,7 @@
       "history_rows": [
         8
       ],
-      "offset": 8,
-      "source_episode": 2803,
-      "validation_episode": 103
+      "source_episode": 2803
     },
     {
       "current_row": 14,
@@ -703,9 +643,7 @@
       "history_rows": [
         14
       ],
-      "offset": 14,
-      "source_episode": 2809,
-      "validation_episode": 109
+      "source_episode": 2809
     },
     {
       "current_row": 41,
@@ -727,9 +665,7 @@
       "history_rows": [
         41
       ],
-      "offset": 41,
-      "source_episode": 2808,
-      "validation_episode": 108
+      "source_episode": 2808
     },
     {
       "current_row": 61,
@@ -751,9 +687,7 @@
       "history_rows": [
         61
       ],
-      "offset": 61,
-      "source_episode": 2828,
-      "validation_episode": 128
+      "source_episode": 2828
     },
     {
       "current_row": 56,
@@ -775,9 +709,7 @@
       "history_rows": [
         56
       ],
-      "offset": 56,
-      "source_episode": 2820,
-      "validation_episode": 120
+      "source_episode": 2820
     },
     {
       "current_row": 5,
@@ -799,9 +731,7 @@
       "history_rows": [
         5
       ],
-      "offset": 5,
-      "source_episode": 2834,
-      "validation_episode": 134
+      "source_episode": 2834
     },
     {
       "current_row": 27,
@@ -823,9 +753,7 @@
       "history_rows": [
         27
       ],
-      "offset": 27,
-      "source_episode": 2821,
-      "validation_episode": 121
+      "source_episode": 2821
     },
     {
       "current_row": 27,
@@ -847,9 +775,7 @@
       "history_rows": [
         27
       ],
-      "offset": 27,
-      "source_episode": 2829,
-      "validation_episode": 129
+      "source_episode": 2829
     },
     {
       "current_row": 50,
@@ -871,9 +797,7 @@
       "history_rows": [
         50
       ],
-      "offset": 50,
-      "source_episode": 2844,
-      "validation_episode": 144
+      "source_episode": 2844
     },
     {
       "current_row": 43,
@@ -895,9 +819,7 @@
       "history_rows": [
         43
       ],
-      "offset": 43,
-      "source_episode": 2849,
-      "validation_episode": 149
+      "source_episode": 2849
     },
     {
       "current_row": 23,
@@ -919,9 +841,7 @@
       "history_rows": [
         23
       ],
-      "offset": 23,
-      "source_episode": 2841,
-      "validation_episode": 141
+      "source_episode": 2841
     },
     {
       "current_row": 58,
@@ -943,9 +863,7 @@
       "history_rows": [
         58
       ],
-      "offset": 58,
-      "source_episode": 2855,
-      "validation_episode": 155
+      "source_episode": 2855
     },
     {
       "current_row": 31,
@@ -967,9 +885,7 @@
       "history_rows": [
         31
       ],
-      "offset": 31,
-      "source_episode": 2847,
-      "validation_episode": 147
+      "source_episode": 2847
     },
     {
       "current_row": 0,
@@ -991,9 +907,7 @@
       "history_rows": [
         0
       ],
-      "offset": 0,
-      "source_episode": 2874,
-      "validation_episode": 174
+      "source_episode": 2874
     },
     {
       "current_row": 18,
@@ -1015,9 +929,7 @@
       "history_rows": [
         18
       ],
-      "offset": 18,
-      "source_episode": 2865,
-      "validation_episode": 165
+      "source_episode": 2865
     },
     {
       "current_row": 1,
@@ -1039,9 +951,7 @@
       "history_rows": [
         1
       ],
-      "offset": 1,
-      "source_episode": 2863,
-      "validation_episode": 163
+      "source_episode": 2863
     },
     {
       "current_row": 52,
@@ -1063,9 +973,7 @@
       "history_rows": [
         52
       ],
-      "offset": 52,
-      "source_episode": 2870,
-      "validation_episode": 170
+      "source_episode": 2870
     },
     {
       "current_row": 43,
@@ -1087,9 +995,7 @@
       "history_rows": [
         43
       ],
-      "offset": 43,
-      "source_episode": 2875,
-      "validation_episode": 175
+      "source_episode": 2875
     },
     {
       "current_row": 2,
@@ -1111,9 +1017,7 @@
       "history_rows": [
         2
       ],
-      "offset": 2,
-      "source_episode": 2892,
-      "validation_episode": 192
+      "source_episode": 2892
     },
     {
       "current_row": 19,
@@ -1135,9 +1039,7 @@
       "history_rows": [
         19
       ],
-      "offset": 19,
-      "source_episode": 2897,
-      "validation_episode": 197
+      "source_episode": 2897
     },
     {
       "current_row": 58,
@@ -1159,9 +1061,7 @@
       "history_rows": [
         58
       ],
-      "offset": 58,
-      "source_episode": 2893,
-      "validation_episode": 193
+      "source_episode": 2893
     },
     {
       "current_row": 35,
@@ -1183,9 +1083,7 @@
       "history_rows": [
         35
       ],
-      "offset": 35,
-      "source_episode": 2891,
-      "validation_episode": 191
+      "source_episode": 2891
     },
     {
       "current_row": 18,
@@ -1207,9 +1105,7 @@
       "history_rows": [
         18
       ],
-      "offset": 18,
-      "source_episode": 2888,
-      "validation_episode": 188
+      "source_episode": 2888
     },
     {
       "current_row": 15,
@@ -1231,9 +1127,7 @@
       "history_rows": [
         15
       ],
-      "offset": 15,
-      "source_episode": 2910,
-      "validation_episode": 210
+      "source_episode": 2910
     },
     {
       "current_row": 59,
@@ -1255,9 +1149,7 @@
       "history_rows": [
         59
       ],
-      "offset": 59,
-      "source_episode": 2904,
-      "validation_episode": 204
+      "source_episode": 2904
     },
     {
       "current_row": 1,
@@ -1279,9 +1171,7 @@
       "history_rows": [
         1
       ],
-      "offset": 1,
-      "source_episode": 2903,
-      "validation_episode": 203
+      "source_episode": 2903
     },
     {
       "current_row": 0,
@@ -1303,9 +1193,7 @@
       "history_rows": [
         0
       ],
-      "offset": 0,
-      "source_episode": 2919,
-      "validation_episode": 219
+      "source_episode": 2919
     },
     {
       "current_row": 47,
@@ -1327,9 +1215,7 @@
       "history_rows": [
         47
       ],
-      "offset": 47,
-      "source_episode": 2911,
-      "validation_episode": 211
+      "source_episode": 2911
     },
     {
       "current_row": 24,
@@ -1351,9 +1237,7 @@
       "history_rows": [
         24
       ],
-      "offset": 24,
-      "source_episode": 2937,
-      "validation_episode": 237
+      "source_episode": 2937
     },
     {
       "current_row": 17,
@@ -1375,9 +1259,7 @@
       "history_rows": [
         17
       ],
-      "offset": 17,
-      "source_episode": 2929,
-      "validation_episode": 229
+      "source_episode": 2929
     },
     {
       "current_row": 65,
@@ -1399,9 +1281,7 @@
       "history_rows": [
         65
       ],
-      "offset": 65,
-      "source_episode": 2921,
-      "validation_episode": 221
+      "source_episode": 2921
     },
     {
       "current_row": 53,
@@ -1423,9 +1303,7 @@
       "history_rows": [
         53
       ],
-      "offset": 53,
-      "source_episode": 2926,
-      "validation_episode": 226
+      "source_episode": 2926
     },
     {
       "current_row": 34,
@@ -1447,9 +1325,7 @@
       "history_rows": [
         34
       ],
-      "offset": 34,
-      "source_episode": 2935,
-      "validation_episode": 235
+      "source_episode": 2935
     },
     {
       "current_row": 21,
@@ -1471,9 +1347,7 @@
       "history_rows": [
         21
       ],
-      "offset": 21,
-      "source_episode": 2945,
-      "validation_episode": 245
+      "source_episode": 2945
     },
     {
       "current_row": 29,
@@ -1495,9 +1369,7 @@
       "history_rows": [
         29
       ],
-      "offset": 29,
-      "source_episode": 2941,
-      "validation_episode": 241
+      "source_episode": 2941
     },
     {
       "current_row": 37,
@@ -1519,9 +1391,7 @@
       "history_rows": [
         37
       ],
-      "offset": 37,
-      "source_episode": 2952,
-      "validation_episode": 252
+      "source_episode": 2952
     },
     {
       "current_row": 50,
@@ -1543,9 +1413,7 @@
       "history_rows": [
         50
       ],
-      "offset": 50,
-      "source_episode": 2949,
-      "validation_episode": 249
+      "source_episode": 2949
     },
     {
       "current_row": 53,
@@ -1567,9 +1435,7 @@
       "history_rows": [
         53
       ],
-      "offset": 53,
-      "source_episode": 2951,
-      "validation_episode": 251
+      "source_episode": 2951
     },
     {
       "current_row": 5,
@@ -1591,9 +1457,7 @@
       "history_rows": [
         5
       ],
-      "offset": 5,
-      "source_episode": 2969,
-      "validation_episode": 269
+      "source_episode": 2969
     },
     {
       "current_row": 36,
@@ -1615,9 +1479,7 @@
       "history_rows": [
         36
       ],
-      "offset": 36,
-      "source_episode": 2973,
-      "validation_episode": 273
+      "source_episode": 2973
     },
     {
       "current_row": 23,
@@ -1639,9 +1501,7 @@
       "history_rows": [
         23
       ],
-      "offset": 23,
-      "source_episode": 2966,
-      "validation_episode": 266
+      "source_episode": 2966
     },
     {
       "current_row": 45,
@@ -1663,9 +1523,7 @@
       "history_rows": [
         45
       ],
-      "offset": 45,
-      "source_episode": 2978,
-      "validation_episode": 278
+      "source_episode": 2978
     },
     {
       "current_row": 52,
@@ -1687,9 +1545,7 @@
       "history_rows": [
         52
       ],
-      "offset": 52,
-      "source_episode": 2965,
-      "validation_episode": 265
+      "source_episode": 2965
     },
     {
       "current_row": 1,
@@ -1711,9 +1567,7 @@
       "history_rows": [
         1
       ],
-      "offset": 1,
-      "source_episode": 2997,
-      "validation_episode": 297
+      "source_episode": 2997
     },
     {
       "current_row": 16,
@@ -1735,9 +1589,7 @@
       "history_rows": [
         16
       ],
-      "offset": 16,
-      "source_episode": 2984,
-      "validation_episode": 284
+      "source_episode": 2984
     },
     {
       "current_row": 32,
@@ -1759,9 +1611,7 @@
       "history_rows": [
         32
       ],
-      "offset": 32,
-      "source_episode": 2983,
-      "validation_episode": 283
+      "source_episode": 2983
     },
     {
       "current_row": 8,
@@ -1783,9 +1633,7 @@
       "history_rows": [
         8
       ],
-      "offset": 8,
-      "source_episode": 2990,
-      "validation_episode": 290
+      "source_episode": 2990
     },
     {
       "current_row": 42,
@@ -1807,9 +1655,7 @@
       "history_rows": [
         42
       ],
-      "offset": 42,
-      "source_episode": 2986,
-      "validation_episode": 286
+      "source_episode": 2986
     }
   ]
 }

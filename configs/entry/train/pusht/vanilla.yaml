@@ -1,0 +1,18 @@
+# @package _global_
+# PushT Vanilla: training configuration (python train.py pusht/vanilla).
+defaults:
+  - /hydra
+  - /base
+  - /env/pusht
+  - /method/vanilla
+  - /trainer/dinowm
+  - _self_
+
+model_cfg:
+  proprio:
+    emb_dim: 74
+    tubelet_size: 1
+    loss_weight: 0.5
+
+training:
+  epochs: 10

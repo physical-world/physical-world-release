@@ -1,0 +1,6 @@
+# @package _global_
+# Settings read by both training and evaluation.
+
+# A reduced run: train.py trains one batch of each split for one epoch; test.py evaluates one target with
+# the budgets of configs/test.yaml.
+inspection: false

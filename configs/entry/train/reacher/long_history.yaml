@@ -1,0 +1,13 @@
+# @package _global_
+# Reacher Long History: training configuration (python train.py reacher/long_history).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /method/long_history
+  - /trainer/dinowm
+  - /training/long_history
+  - _self_
+
+training:
+  epochs: 20

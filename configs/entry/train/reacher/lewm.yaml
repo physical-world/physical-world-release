@@ -1,0 +1,12 @@
+# @package _global_
+# Reacher LeWM: training configuration (python train.py reacher/lewm).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /method/lewm
+  - /trainer/lewm
+  - _self_
+
+training:
+  epochs: 20

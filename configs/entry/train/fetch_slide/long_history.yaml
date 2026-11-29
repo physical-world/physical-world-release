@@ -1,0 +1,13 @@
+# @package _global_
+# FetchSlide Long History: training configuration (python train.py fetch_slide/long_history).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /method/long_history
+  - /trainer/dinowm
+  - /training/long_history
+  - _self_
+
+training:
+  epochs: 5

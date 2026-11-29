@@ -48,7 +48,7 @@ tensorboardx = "==2.6.2.2"
 termcolor = "==2.4.0"
 tqdm = "==4.66.4"
 typed-argument-parser = ">=1.10,<2"
-wandb = "==0.13.1"
+wandb = "==0.22.3"
 zarr = "==2.17.2"
 ipywidgets = ">=8, <9"
 matplotlib-inline = "==0.1.7"
@@ -56,6 +56,12 @@ ipykernel = "==6.29.5"
 torch = { version = "==2.8.0", index = "https://download.pytorch.org/whl/cu128" }
 torchvision = { version = "==0.23.0", index = "https://download.pytorch.org/whl/cu128" }
 transformers = "==5.15.1"
+
+[activation.env]
+# Reproducible MKL results on the CPU (conditional numerical reproducibility, fixed thread count): without
+# them, repeated CPU runs can differ in the last bits.
+MKL_CBWR = "AUTO,STRICT"
+MKL_DYNAMIC = "FALSE"
 
 [tasks]
 check-imports = "python -c \"import torch, torchvision, hydra, omegaconf, zarr, mujoco, dm_control, accelerate, wandb, cv2, decord; print('ok', torch.__version__, torch.cuda.is_available())\""

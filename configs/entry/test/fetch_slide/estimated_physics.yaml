@@ -1,0 +1,16 @@
+# @package _global_
+# FetchSlide Estimated Physics: evaluation only. The Privileged Physics model receives the physics that the
+# estimator infers from each target's Context clip.
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/fetch_slide
+  - /test
+  - /evaluation/fetch_slide
+  - _self_
+
+checkpoint:
+  model: checkpoints/fetch_slide/privileged_physics/model.pth
+  config: checkpoints/fetch_slide/privileged_physics/model_config.yaml
+  estimator: checkpoints/fetch_slide/estimated_physics/estimator.pth

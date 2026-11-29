@@ -1,0 +1,14 @@
+# @package _global_
+# FetchSlide PhysiCalWorld: training configuration (python train.py fetch_slide/physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /training/context_donors/fetch_slide
+  - /method/physical_world
+  - /trainer/dinowm
+  - /training/physical_world
+  - _self_
+
+training:
+  epochs: 5

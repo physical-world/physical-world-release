@@ -1,0 +1,91 @@
+{
+  "samples": [
+    {
+      "source_episode": 14322,
+      "current_row": 81,
+      "cog_seed": 5142,
+      "context_source_episode": 14341,
+      "context_start": 63
+    },
+    {
+      "source_episode": 14815,
+      "current_row": 76,
+      "cog_seed": 5147,
+      "context_source_episode": 14781,
+      "context_start": 9
+    },
+    {
+      "source_episode": 14509,
+      "current_row": 97,
+      "cog_seed": 5144,
+      "context_source_episode": 14506,
+      "context_start": 47
+    },
+    {
+      "source_episode": 14747,
+      "current_row": 73,
+      "cog_seed": 5147,
+      "context_source_episode": 14785,
+      "context_start": 76
+    },
+    {
+      "source_episode": 13846,
+      "current_row": 71,
+      "cog_seed": 5138,
+      "context_source_episode": 13858,
+      "context_start": 74
+    },
+    {
+      "source_episode": 13695,
+      "current_row": 73,
+      "cog_seed": 5136,
+      "context_source_episode": 13679,
+      "context_start": 12
+    },
+    {
+      "source_episode": 14179,
+      "current_row": 199,
+      "cog_seed": 5141,
+      "context_source_episode": 14200,
+      "context_start": 0
+    },
+    {
+      "source_episode": 14640,
+      "current_row": 94,
+      "cog_seed": 5145,
+      "context_source_episode": 14585,
+      "context_start": 58
+    },
+    {
+      "source_episode": 14629,
+      "current_row": 139,
+      "cog_seed": 5145,
+      "context_source_episode": 14582,
+      "context_start": 6
+    },
+    {
+      "source_episode": 14746,
+      "current_row": 72,
+      "cog_seed": 5147,
+      "context_source_episode": 14751,
+      "context_start": 40
+    }
+  ],
+  "methods": [
+    "vanilla",
+    "long_history",
+    "prefix_context",
+    "privileged_physics",
+    "estimated_physics",
+    "physical_world"
+  ],
+  "warmup": 20,
+  "repeats": 100,
+  "horizons": [
+    5,
+    10,
+    20
+  ],
+  "threads": 4,
+  "tf32": false
+}

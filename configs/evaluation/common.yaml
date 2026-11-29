@@ -1,0 +1,33 @@
+# @package _global_
+# The evaluation protocol values shared by every environment; configs/evaluation/<environment>.yaml composes
+# this file first and overrides what differs.
+
+sampling:
+  # Targets sampled per evaluation when no target manifest is given.
+  num_targets: 75
+  # The target protocol of each workflow; configs/evaluation/<environment>.yaml adds the rest.
+  target:
+    nonplanning:
+      frameskip: ${frameskip}
+    planning:
+      frameskip: ${frameskip}
+nonplanning:
+  # Teacher-forcing windows per batch. PushT averages batch means (nonplanning.pooled: false), so this is
+  # part of its protocol.
+  batch_size: 8
+  fixed_horizon_tokens: 5
+  # Fixed-horizon windows per target episode, drawn with the evaluation seed; null: one window, at the
+  # target's start.
+  windows_per_episode: null
+  rollout_initial_frames:
+    # Observed frames before an open-loop rollout.
+    open_loop: 3
+  segmentation_checkpoint: checkpoints/${environment}/segmentation.pth
+  lpips:
+    net_type: vgg
+    version: "0.1"
+planning:
+  seed: 42
+  search:
+    # Initial standard deviation of the proposals.
+    var_scale: 1.0

@@ -1,0 +1,14 @@
+# @package _global_
+# FetchSlide Prefix Context: evaluation of the released model (python test.py fetch_slide/prefix_context).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/fetch_slide
+  - /test
+  - /evaluation/fetch_slide
+  - _self_
+
+checkpoint:
+  model: checkpoints/fetch_slide/prefix_context/model.pth
+  config: checkpoints/fetch_slide/prefix_context/model_config.yaml

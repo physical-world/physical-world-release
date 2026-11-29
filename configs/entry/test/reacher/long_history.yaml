@@ -1,0 +1,14 @@
+# @package _global_
+# Reacher Long History: evaluation of the released model (python test.py reacher/long_history).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/reacher
+  - /test
+  - /evaluation/reacher
+  - _self_
+
+checkpoint:
+  model: checkpoints/reacher/long_history/model.pth
+  config: checkpoints/reacher/long_history/model_config.yaml

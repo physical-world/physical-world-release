@@ -1,0 +1,14 @@
+# @package _global_
+# BeerPong PhysiCalWorld: training configuration (python train.py beerpong/physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /training/context_donors/beerpong
+  - /method/physical_world
+  - /trainer/dinowm
+  - /training/physical_world
+  - _self_
+
+training:
+  epochs: 5

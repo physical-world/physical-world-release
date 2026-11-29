@@ -1,6 +1,6 @@
 # Reproducing Paper Results
 
-This folder holds the evaluation targets and context clips behind the paper's prediction and planning results. By default, evaluation samples 75 targets and their context clips from `--target-seed` and `--ctx-seed`; pass the files below to evaluate on the paper's selection instead.
+This folder holds the evaluation targets and context clips behind the paper's prediction and planning results. By default, evaluation samples 75 targets and their context clips from `target_seed` and `context_seed`; pass the files below to evaluate on the paper's selection instead.
 
 Download the checkpoints and datasets first (see the [main README](../README.md)).
 
@@ -13,33 +13,19 @@ Download the checkpoints and datasets first (see the [main README](../README.md)
 | FetchSlide | `nonplanning` | `fetch_slide/targets_nonplanning.json` | `fetch_slide/contexts_nonplanning.json` |
 | FetchSlide | `planning` | `fetch_slide/targets_planning.json` | `fetch_slide/contexts_planning.json` |
 
-All methods share the same targets. The contexts are read only by methods conditioned on a context clip (`context`, `prefix_context`, `estimated`, `lewm_context`, `tc_lewm_context`); other methods ignore them.
+All methods share the same targets. The contexts are read only by methods conditioned on a context clip (`physical_world`, `prefix_context`, `estimated_physics`, `lewm_physical_world`, `tc_lewm_physical_world`); other methods ignore them.
 
-## DINO-WM Family
-
-```bash
-pixi run python dinowm_based_evaluate.py --environment reacher --conditioning context --workflow planning \
-    --target-manifest reproduce/reacher/targets.json --ctx-manifest reproduce/reacher/contexts.json
-pixi run python dinowm_based_evaluate.py --environment beerpong --conditioning vanilla --workflow nonplanning \
-    --target-manifest reproduce/beerpong/targets_nonplanning.json --ctx-manifest reproduce/beerpong/contexts_nonplanning.json
-```
-
-## Long History
-
-Long History uses only the targets:
+## Commands
 
 ```bash
-pixi run python eval_pusht.py --config-name eval_pusht_long_history phase=nonplanning \
-    target_manifest=reproduce/pusht/targets.json
-pixi run python eval_visual.py --config-name eval_fetch_slide_long_history phase=planning \
+pixi run python test.py reacher/physical_world workflow=planning \
+    target_manifest=reproduce/reacher/targets.json context_manifest=reproduce/reacher/contexts.json
+pixi run python test.py beerpong/vanilla workflow=nonplanning \
+    target_manifest=reproduce/beerpong/targets_nonplanning.json
+pixi run python test.py fetch_slide/long_history workflow=planning \
     target_manifest=reproduce/fetch_slide/targets_planning.json
-```
-
-## LeWM Family
-
-```bash
-pixi run python lewm_based_evaluate.py --environment pusht --method lewm_context --workflow nonplanning \
-    --target-manifest reproduce/pusht/targets.json --ctx-manifest reproduce/pusht/contexts.json
+pixi run python test.py pusht/lewm_physical_world workflow=nonplanning \
+    target_manifest=reproduce/pusht/targets.json context_manifest=reproduce/pusht/contexts.json
 ```
 
 For the analysis figures, see the Analysis section of the [main README](../README.md#analysis).

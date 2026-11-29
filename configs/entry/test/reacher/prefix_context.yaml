@@ -1,0 +1,14 @@
+# @package _global_
+# Reacher Prefix Context: evaluation of the released model (python test.py reacher/prefix_context).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/reacher
+  - /test
+  - /evaluation/reacher
+  - _self_
+
+checkpoint:
+  model: checkpoints/reacher/prefix_context/model.pth
+  config: checkpoints/reacher/prefix_context/model_config.yaml

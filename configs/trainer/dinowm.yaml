@@ -1,0 +1,47 @@
+# @package _global_
+# Training of the DINO-WM methods and TSWM (physicalworld/training/dinowm.py).
+trainer: dinowm
+training:
+  logging:
+    project: physical
+    mode: ${oc.env:WANDB_MODE,online}
+  # Every experiment sets its epoch count.
+  epochs: ???
+  # Windows per micro-batch over all processes.
+  batch_size: 48
+  gradient_accumulation_steps: 1
+  seed: 0
+  num_workers: 6
+  # Accelerate mixed precision: "no" or bf16.
+  mixed_precision: "no"
+  # Largest global gradient norm (.inf: no clipping).
+  gradient_clip: 1.0
+  # Whether the partial last training batch is dropped.
+  drop_last: false
+  # Train on the CPU; the GPUs come from CUDA_VISIBLE_DEVICES or accelerate launch.
+  cpu: false
+  # A model_<epoch>.pth whose components initialize this run.
+  init_from: null
+  # A run's state_epoch_<N>/ directory to continue in that run.
+  resume_from: null
+  # One optimizer per parameter group; the method decides which groups exist: predictor and embeddings
+  # (action and proprio) always, context_encoder for PhysiCalWorld, decoder unless decoder_checkpoint is given,
+  # and encoder for TSWM. A group set to null is absent.
+  optimizers:
+    predictor:
+      type: AdamW
+      lr: 1.0e-4
+      weight_decay: 0.01
+    embeddings:
+      type: AdamW
+      lr: 1.0e-4
+      weight_decay: 0.01
+    decoder:
+      type: Adam
+      lr: 1.0e-4
+      weight_decay: 0.0
+  # Data-size ablation: train on the first N dynamics groups (null: all).
+  train_groups: null
+  # A model.pth whose image decoder is copied and kept frozen; null: the decoder is trained. The decoder
+  # only renders images, and its gradients do not reach the world model.
+  decoder_checkpoint: checkpoints/${environment}/vanilla/model.pth

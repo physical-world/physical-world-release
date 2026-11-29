@@ -1,0 +1,12 @@
+# @package _global_
+# Privileged Physics: DINO-WM with the episode's physical parameters appended to the proprio input.
+defaults:
+  - /method/dinowm_base
+  - _self_
+
+model_cfg:
+  method: privileged_physics
+  proprio:
+    emb_dim: 64
+    tubelet_size: 1
+    loss_weight: 0.5

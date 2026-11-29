@@ -1,0 +1,39 @@
+# @package _global_
+# Training of the LeWM methods (physicalworld/training/lewm_training.py).
+trainer: lewm
+training:
+  logging:
+    project: physical-lewm
+    mode: ${oc.env:WANDB_MODE,online}
+  # Every experiment sets its epoch count.
+  epochs: ???
+  # Windows per micro-batch over all processes.
+  batch_size: 128
+  gradient_accumulation_steps: 1
+  seed: 0
+  num_workers: 6
+  mixed_precision: bf16
+  # Largest global gradient norm (.inf: no clipping).
+  gradient_clip: 1.0
+  # Whether the partial last training batch is dropped.
+  drop_last: true
+  # Train on the CPU; the GPUs come from CUDA_VISIBLE_DEVICES or accelerate launch.
+  cpu: false
+  # LeWM weights (a model_<epoch>.pth) that initialize this run.
+  init_from: null
+  # A run's state_epoch_<N>/ directory to continue in that run.
+  resume_from: null
+  optimizers:
+    model:
+      type: AdamW
+      lr: 5.0e-5
+      weight_decay: 0.001
+  # Linear warmup over this fraction of the optimizer updates, then a cosine decay.
+  lr_warmup_fraction: 0.01
+  # SIGReg on the visual embeddings; temporally_centered applies it to their temporal residuals (TC-LeWM).
+  sigreg:
+    weight: 0.09
+    knots: 17
+    num_proj: 1024
+    t_max: 3.0
+    temporally_centered: false

@@ -1,12 +1,11 @@
 {
-  "ctx_set_hash": "61c14fdad122092c3b8cab198b7e76eef606df7676eba6da2e3b1f9735a3e71d",
   "data_identity": "d5171d4dc431304762434e410359fc8224da76b53e0df03a20e357f7dc0bd6ba",
   "environment": "beerpong",
   "geometry": {
-    "ctx_frameskip": 15,
-    "ctx_length": 180,
-    "fixed_start": 0,
-    "min_episode_length": 180
+    "fixed_start_step": 0,
+    "frames": 12,
+    "frameskip": 15,
+    "min_episode_length_steps": 180
   },
   "protocols": {
     "planning": [
@@ -387,6 +386,5 @@
       }
     ]
   },
-  "split": "validation",
-  "split_identity": "6a632e9856f6ea24edee81e6488f9809daa23c13ab205f9221fff5208cffb88f"
+  "split": "validation"
 }

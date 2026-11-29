@@ -1,0 +1,8 @@
+# @package _global_
+# BeerPong: the geometry of the Context clips, read by the training of the models that take clips
+# (configs/training/context_donors/beerpong.yaml) and by every evaluation (configs/evaluation/beerpong.yaml).
+context:
+  # Frames per clip, frameskip steps apart (one world-model token each); 180 steps.
+  frames: 12
+  # First step of every clip; null: a uniformly random start.
+  fixed_start_step: 0

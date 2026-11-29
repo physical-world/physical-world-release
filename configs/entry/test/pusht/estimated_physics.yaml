@@ -1,0 +1,21 @@
+# @package _global_
+# PushT Estimated Physics: evaluation only. The Privileged Physics model receives the physics that the
+# estimator infers from each target's Context clip.
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/pusht
+  - /test
+  - /evaluation/pusht
+  - _self_
+
+checkpoint:
+  model: checkpoints/pusht/privileged_physics/model.pth
+  config: checkpoints/pusht/privileged_physics/model_config.yaml
+  estimator: checkpoints/pusht/estimated_physics/estimator.pth
+
+planning:
+  search:
+    # Planning cost weight of the released results.
+    alpha: 0.494928957244

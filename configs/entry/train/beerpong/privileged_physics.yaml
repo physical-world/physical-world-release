@@ -1,0 +1,12 @@
+# @package _global_
+# BeerPong Privileged Physics: training configuration (python train.py beerpong/privileged_physics).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /method/privileged_physics
+  - /trainer/dinowm
+  - _self_
+
+training:
+  epochs: 5

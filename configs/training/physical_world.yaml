@@ -1,0 +1,8 @@
+# @package _global_
+# Training of the Context encoder of PhysiCalWorld.
+training:
+  optimizers:
+    context_encoder:
+      type: AdamW
+      lr: 1.0e-4
+      weight_decay: 0.01

@@ -1,0 +1,15 @@
+# @package _global_
+# PushT: the environment's facts, read by training and evaluation alike.
+
+environment: pusht
+# Simulator control steps per world-model token. A token's action packs the frameskip consecutive 2-D
+# agent targets of its steps (10 values); planning proposes the same layout.
+frameskip: 5
+
+# Episode collection: the arguments of the environment's collection class (PushTManifest).
+collection:
+  manifest: data/pusht/fresh_iid/manifest.json
+  # Fixed normalization of the 7-D state (agent xy, block xy, block angle, agent velocity xy), as in
+  # DINO-WM. Proprio is the agent position and velocity (state coordinates 0, 1, 5 and 6).
+  state_mean: [236.6155, 264.5674, 255.1307, 266.3721, 1.9584, -2.93032027, 2.54307914]
+  state_std: [101.1202, 87.0112, 52.7054, 57.4971, 1.7556, 74.84556075, 74.14009094]

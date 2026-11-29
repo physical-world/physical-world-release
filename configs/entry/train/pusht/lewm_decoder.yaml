@@ -1,0 +1,15 @@
+# @package _global_
+# PushT LeWM CLS decoder: training configuration (python train.py pusht/lewm_decoder).
+defaults:
+  - /hydra
+  - /base
+  - /env/pusht
+  - /method/lewm_decoder
+  - /trainer/lewm_decoder
+  - _self_
+
+training:
+  epochs: 10
+  frozen_model:
+    model: checkpoints/pusht/lewm/model.pth
+    config: checkpoints/pusht/lewm/model_config.yaml

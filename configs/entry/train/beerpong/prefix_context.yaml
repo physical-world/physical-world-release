@@ -1,0 +1,15 @@
+# @package _global_
+# BeerPong Prefix Context: training configuration (python train.py beerpong/prefix_context).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /training/context_donors/beerpong
+  - /method/prefix_context
+  - /trainer/dinowm
+  - _self_
+
+training:
+  epochs: 3
+  batch_size: 12
+  gradient_accumulation_steps: 4

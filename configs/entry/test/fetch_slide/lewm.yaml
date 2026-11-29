@@ -1,0 +1,14 @@
+# @package _global_
+# FetchSlide LeWM: evaluation of the released model (python test.py fetch_slide/lewm).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /test
+  - /evaluation/fetch_slide
+  - _self_
+
+checkpoint:
+  model: checkpoints/fetch_slide/lewm/model.pth
+  config: checkpoints/fetch_slide/lewm/model_config.yaml
+  decoder: checkpoints/fetch_slide/lewm/decoder.pth

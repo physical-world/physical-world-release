@@ -1,0 +1,8 @@
+# @package _global_
+# PushT: the geometry of the Context clips, read by the training of the models that take clips
+# (configs/training/context_donors/pusht.yaml) and by every evaluation (configs/evaluation/pusht.yaml).
+context:
+  # Frames per clip, frameskip steps apart (one world-model token each).
+  frames: 12
+  # First step of every clip; null: a uniformly random start.
+  fixed_start_step: null

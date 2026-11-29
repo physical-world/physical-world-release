@@ -1,0 +1,13 @@
+# @package _global_
+# BeerPong TSWM: training configuration (python train.py beerpong/tswm).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /method/tswm
+  - /trainer/dinowm
+  - /training/tswm
+  - _self_
+
+training:
+  epochs: 5

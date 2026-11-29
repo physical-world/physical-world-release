@@ -1,0 +1,36 @@
+# @package _global_
+# Model configuration shared by the LeWM methods.
+model_cfg:
+  # lewm | lewm_physical_world
+  method: ???
+  environment: ${environment}
+  frameskip: ${frameskip}
+  img_size: 224
+  num_hist: 3
+  num_pred: 1
+  embed_dim: 192
+  # ViT encoder of width embed_dim (GELU, no dropout, no mask token; see models/lewm/construction.py).
+  encoder:
+    patch_size: 14
+    depth: 12
+    heads: 3
+    mlp_ratio: 4
+  action_encoder:
+    emb_dim: ${model_cfg.embed_dim}
+    smoothed_dim: 10
+    mlp_scale: 4
+  # Embedding of the proprio input; null: no proprio embedding.
+  proprio: null
+  predictor:
+    depth: 6
+    heads: 16
+    mlp_dim: 2048
+    dim_head: 64
+    dropout: 0.1
+    emb_dropout: 0.0
+  projector:
+    hidden_dim: 2048
+  pred_proj:
+    hidden_dim: 2048
+  # Context clips the model is conditioned on; null: none.
+  context: null

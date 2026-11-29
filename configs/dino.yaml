@@ -1,0 +1,6 @@
+# @package _global_
+# The frozen DINOv2 encoder of the DINO-WM models, composed by their training (configs/method/dinowm_base.yaml)
+# and evaluation configurations.
+
+# Local DINOv2 ViT-S/14 weights; null: the Torch Hub download.
+dino_weights: null

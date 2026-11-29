@@ -1,0 +1,35 @@
+# @package _global_
+# Training of a CLS image decoder on a frozen LeWM (physicalworld/training/lewm_decoder_training.py).
+trainer: lewm_decoder
+training:
+  logging:
+    project: physical-lewm
+    mode: ${oc.env:WANDB_MODE,online}
+  # Every experiment sets its epoch count.
+  epochs: ???
+  # Windows per batch; the decoder trains in one process.
+  batch_size: 32
+  # Only 1 is supported.
+  gradient_accumulation_steps: 1
+  seed: 0
+  num_workers: 6
+  mixed_precision: "no"
+  # Largest gradient norm (.inf: no clipping).
+  gradient_clip: .inf
+  # Whether the partial last training batch is dropped.
+  drop_last: false
+  # Train on the CPU.
+  cpu: false
+  # A decoder model_<epoch>.pth that initializes this run.
+  init_from: null
+  # A run's state_epoch_<N>/ directory to continue in that run.
+  resume_from: null
+  optimizers:
+    decoder:
+      type: Adam
+      lr: 1.0e-4
+      weight_decay: 0.0
+  # The frozen LeWM whose CLS embeddings are decoded; every experiment sets it.
+  frozen_model:
+    model: ???
+    config: ???

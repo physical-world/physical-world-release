@@ -1,0 +1,21 @@
+# @package _global_
+# PushT Prefix Context: training configuration (python train.py pusht/prefix_context).
+defaults:
+  - /hydra
+  - /base
+  - /env/pusht
+  - /training/context_donors/pusht
+  - /method/prefix_context
+  - /trainer/dinowm
+  - _self_
+
+model_cfg:
+  proprio:
+    emb_dim: 74
+    tubelet_size: 1
+    loss_weight: 0.5
+
+training:
+  epochs: 5
+  batch_size: 12
+  gradient_accumulation_steps: 4

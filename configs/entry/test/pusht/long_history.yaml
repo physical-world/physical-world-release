@@ -1,0 +1,21 @@
+# @package _global_
+# PushT Long History: evaluation of the released model (python test.py pusht/long_history).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/pusht
+  - /test
+  - /evaluation/pusht
+  - _self_
+
+checkpoint:
+  model: checkpoints/pusht/long_history/model.pth
+  config: checkpoints/pusht/long_history/model_config.yaml
+
+planning:
+  search:
+    # Planning cost weight of the released results.
+    alpha: 0.989475384076
+    # The released Long History results scored candidates in chunks of 8.
+    chunk_size: 8

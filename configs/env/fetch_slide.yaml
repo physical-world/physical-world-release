@@ -1,0 +1,13 @@
+# @package _global_
+# FetchSlide: the environment's facts, read by training and evaluation alike.
+
+environment: fetch_slide
+# Simulator control steps per world-model token. Every token carries the episode's constant 8-D hit
+# condition (two recorded 4-D rows); planning proposes one 2-D hit position.
+frameskip: 5
+
+# Episode collection: the arguments of the environment's collection class (FetchSlideEpisodes).
+collection:
+  manifest: data/fetch_slide/fetch_slide_friction_density_mass_xy_36k_v2.zarr
+  # Shorter episodes are left out of both splits and of the physics statistics.
+  min_episode_length_steps: 20

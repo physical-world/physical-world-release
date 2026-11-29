@@ -1,0 +1,13 @@
+# @package _global_
+# PushT physics estimator: training configuration (python train.py pusht/estimator).
+defaults:
+  - /hydra
+  - /base
+  - /env/pusht
+  - /training/context_donors/pusht
+  - /method/estimator
+  - /trainer/estimator
+  - _self_
+
+training:
+  epochs: 10

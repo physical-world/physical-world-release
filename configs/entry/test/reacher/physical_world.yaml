@@ -1,0 +1,14 @@
+# @package _global_
+# Reacher PhysiCalWorld: evaluation of the released model (python test.py reacher/physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/reacher
+  - /test
+  - /evaluation/reacher
+  - _self_
+
+checkpoint:
+  model: checkpoints/reacher/physical_world/model.pth
+  config: checkpoints/reacher/physical_world/model_config.yaml

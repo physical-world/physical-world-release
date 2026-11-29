@@ -1,0 +1,14 @@
+# @package _global_
+# Reacher LeWM: evaluation of the released model (python test.py reacher/lewm).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /test
+  - /evaluation/reacher
+  - _self_
+
+checkpoint:
+  model: checkpoints/reacher/lewm/model.pth
+  config: checkpoints/reacher/lewm/model_config.yaml
+  decoder: checkpoints/reacher/lewm/decoder.pth

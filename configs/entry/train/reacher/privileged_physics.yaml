@@ -1,0 +1,12 @@
+# @package _global_
+# Reacher Privileged Physics: training configuration (python train.py reacher/privileged_physics).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /method/privileged_physics
+  - /trainer/dinowm
+  - _self_
+
+training:
+  epochs: 20

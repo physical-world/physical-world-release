@@ -1,0 +1,16 @@
+# @package _global_
+# Reacher Estimated Physics: evaluation only. The Privileged Physics model receives the physics that the
+# estimator infers from each target's Context clip.
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/reacher
+  - /test
+  - /evaluation/reacher
+  - _self_
+
+checkpoint:
+  model: checkpoints/reacher/privileged_physics/model.pth
+  config: checkpoints/reacher/privileged_physics/model_config.yaml
+  estimator: checkpoints/reacher/estimated_physics/estimator.pth

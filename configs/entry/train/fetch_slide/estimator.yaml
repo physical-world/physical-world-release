@@ -1,0 +1,13 @@
+# @package _global_
+# FetchSlide physics estimator: training configuration (python train.py fetch_slide/estimator).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /training/context_donors/fetch_slide
+  - /method/estimator
+  - /trainer/estimator
+  - _self_
+
+training:
+  epochs: 5

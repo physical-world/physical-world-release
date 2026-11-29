@@ -1,0 +1,13 @@
+# @package _global_
+# Reacher physics estimator: training configuration (python train.py reacher/estimator).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /training/context_donors/reacher
+  - /method/estimator
+  - /trainer/estimator
+  - _self_
+
+training:
+  epochs: 20

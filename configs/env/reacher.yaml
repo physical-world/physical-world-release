@@ -1,0 +1,11 @@
+# @package _global_
+# Reacher: the environment's facts, read by training and evaluation alike.
+
+environment: reacher
+# Simulator control steps per world-model token. A token's action packs the frameskip consecutive 2-D
+# joint torques of its steps (10 values); planning proposes the same layout.
+frameskip: 5
+
+# Episode collection: the arguments of the environment's collection class (ReacherEpisodes).
+collection:
+  manifest: data/reacher/reacher_d_random_3k_v4.zarr

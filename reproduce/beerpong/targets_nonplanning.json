@@ -2,14 +2,10 @@
   "data_identity": "d5171d4dc431304762434e410359fc8224da76b53e0df03a20e357f7dc0bd6ba",
   "environment": "beerpong",
   "protocol": {
-    "fixed_horizon": 5,
     "frameskip": 15,
-    "minimum_episode_length": 301,
-    "rollout_init_ctx": 3
+    "min_episode_length_steps": 301
   },
   "split": "validation",
-  "split_identity": "6a632e9856f6ea24edee81e6488f9809daa23c13ab205f9221fff5208cffb88f",
-  "target_set_hash": "bfe14c565cd45c183b2cae41469162986050ff8e9defbe64e0da8a1791c5b8fd",
   "targets": [
     {
       "dynamics_id": 135,

@@ -1,0 +1,13 @@
+# @package _global_
+# PushT: the Context clips of training and their donors, composed by the training configurations of
+# the models that take clips; the evaluation donors are in configs/evaluation/pusht.yaml.
+defaults:
+  - /context/pusht
+  - _self_
+
+context:
+  train:
+    # As released: donors of any length; a clip past the donor's end repeats its last frame.
+    min_episode_length_steps: 0
+    # Whether a target's donor is its own episode, outside the training window.
+    same_episode: false

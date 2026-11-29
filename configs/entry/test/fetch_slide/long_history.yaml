@@ -1,0 +1,14 @@
+# @package _global_
+# FetchSlide Long History: evaluation of the released model (python test.py fetch_slide/long_history).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/fetch_slide
+  - /test
+  - /evaluation/fetch_slide
+  - _self_
+
+checkpoint:
+  model: checkpoints/fetch_slide/long_history/model.pth
+  config: checkpoints/fetch_slide/long_history/model_config.yaml

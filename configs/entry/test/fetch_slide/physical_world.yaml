@@ -1,0 +1,14 @@
+# @package _global_
+# FetchSlide PhysiCalWorld: evaluation of the released model (python test.py fetch_slide/physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/fetch_slide
+  - /test
+  - /evaluation/fetch_slide
+  - _self_
+
+checkpoint:
+  model: checkpoints/fetch_slide/physical_world/model.pth
+  config: checkpoints/fetch_slide/physical_world/model_config.yaml

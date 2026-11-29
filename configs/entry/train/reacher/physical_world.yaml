@@ -1,0 +1,14 @@
+# @package _global_
+# Reacher PhysiCalWorld: training configuration (python train.py reacher/physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /training/context_donors/reacher
+  - /method/physical_world
+  - /trainer/dinowm
+  - /training/physical_world
+  - _self_
+
+training:
+  epochs: 20

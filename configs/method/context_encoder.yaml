@@ -1,0 +1,21 @@
+# @package _global_
+# The Context clip encoder of PhysiCalWorld, LeWM PhysiCalWorld and the physics estimator.
+model_cfg:
+  context_encoder:
+    image:
+      num_kp: 64
+      gn_num_groups: 8
+    pool:
+      hidden_dim: 512
+      depth: 4
+      heads: 8
+      mlp_dim: 1024
+      dim_head: 64
+      dropout: 0.0
+      emb_dropout: 0.0
+      use_rope: false
+    action_emb_dim: 10
+    # Built only when the clips carry proprio (PushT).
+    proprio_emb_dim: 10
+    # Width of the Context token.
+    output_dim: 64

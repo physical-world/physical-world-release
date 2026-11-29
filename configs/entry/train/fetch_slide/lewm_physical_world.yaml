@@ -1,0 +1,13 @@
+# @package _global_
+# FetchSlide LeWM PhysiCalWorld: training configuration (python train.py fetch_slide/lewm_physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /training/context_donors/fetch_slide
+  - /method/lewm_physical_world
+  - /trainer/lewm
+  - _self_
+
+training:
+  epochs: 5

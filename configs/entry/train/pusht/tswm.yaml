@@ -1,0 +1,21 @@
+# @package _global_
+# PushT TSWM: training configuration (python train.py pusht/tswm).
+defaults:
+  - /hydra
+  - /base
+  - /env/pusht
+  - /method/tswm
+  - /trainer/dinowm
+  - /training/tswm
+  - _self_
+
+model_cfg:
+  proprio:
+    emb_dim: 10
+    tubelet_size: 1
+    use_layernorm: true
+    # null: one loss over the visual and proprio features together.
+    loss_weight: null
+
+training:
+  epochs: 20

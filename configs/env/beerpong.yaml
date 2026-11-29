@@ -1,0 +1,11 @@
+# @package _global_
+# BeerPong: the environment's facts, read by training and evaluation alike.
+
+environment: beerpong
+# Simulator control steps per world-model token. Every token carries the episode's constant 2-D throw;
+# planning proposes one throw.
+frameskip: 15
+
+# Episode collection: the arguments of the environment's collection class (BeerPongEpisodes).
+collection:
+  manifest: data/beerpong/beerpong_damping_9k_v2.zarr

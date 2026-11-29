@@ -1,0 +1,19 @@
+# @package _global_
+# PushT LeWM PhysiCalWorld: evaluation of the released model (python test.py pusht/lewm_physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/pusht
+  - /test
+  - /evaluation/pusht
+  - _self_
+
+checkpoint:
+  model: checkpoints/pusht/lewm_physical_world/model.pth
+  config: checkpoints/pusht/lewm_physical_world/model_config.yaml
+  decoder: checkpoints/pusht/lewm_physical_world/decoder.pth
+
+planning:
+  search:
+    # Planning cost weight of the released results.
+    alpha: 1.0

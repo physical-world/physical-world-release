@@ -1,0 +1,51 @@
+# @package _global_
+# FetchSlide: the evaluation protocols of every model, composed by the evaluation configurations
+# (configs/entry/test/fetch_slide/*.yaml); the values shared by every environment are in configs/evaluation/common.yaml.
+defaults:
+  - /evaluation/common
+  - /context/fetch_slide
+  - _self_
+
+# Context clips of the evaluation: their donors.
+context:
+  eval:
+    min_episode_length_steps: 40
+
+# Evaluation targets (physicalworld/evaluation/targets.py).
+sampling:
+  target:
+    nonplanning: &target
+      min_episode_length_steps: ${collection.min_episode_length_steps}
+    planning:
+      <<: *target
+      tail_alignment_limit_m: 0.001
+
+# Next-frame and rollout protocols (physicalworld/evaluation/nonplanning.py).
+nonplanning:
+  classes: {background: 0, puck: 1}
+  # Teacher forcing weights batches by size; IoU pools pixel counts; rollout image metrics pool the sequence.
+  pooled: true
+  rollout_initial_frames:
+    fixed_horizon: 1
+
+# Planning search and task (physicalworld/planning/).
+planning:
+  # FetchSlide: one hit position per target, executed as a whole episode. Targets with the
+  # same world-model horizon are searched together.
+  search:
+    rounds: 1
+    horizon_tokens: 1
+    num_samples: 64
+    topk: 8
+    opt_steps: 8
+    # Weight of the proprioceptive term of the goal cost.
+    alpha: 0
+    # Candidates scored per model call; null: all at once. It changes floating-point results on the GPU only.
+    chunk_size: null
+    check_before_first_round: false
+    group_by: wm_horizon_tokens
+  task:
+    hit_low: [0.35, -0.8]
+    hit_high: [0.85, 0.8]
+    success_threshold_m: 0.03
+    video_fps: 25

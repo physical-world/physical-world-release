@@ -1,0 +1,12 @@
+# @package _global_
+# Released FetchSlide collection: mass, friction and fluid density, one hit per episode.
+defaults:
+  - /hydra
+  - _self_
+
+output: logs/collection/fetch_slide.zarr
+# null collects every dynamics row and every episode of a row.
+dynamics_ids: null
+episode_indices: null
+n_dynamics: 150
+episodes_per_dynamics: 240

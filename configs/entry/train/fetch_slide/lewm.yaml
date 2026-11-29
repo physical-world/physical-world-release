@@ -1,0 +1,12 @@
+# @package _global_
+# FetchSlide LeWM: training configuration (python train.py fetch_slide/lewm).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /method/lewm
+  - /trainer/lewm
+  - _self_
+
+training:
+  epochs: 5

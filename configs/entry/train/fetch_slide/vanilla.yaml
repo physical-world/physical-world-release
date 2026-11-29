@@ -1,0 +1,12 @@
+# @package _global_
+# FetchSlide Vanilla: training configuration (python train.py fetch_slide/vanilla).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /method/vanilla
+  - /trainer/dinowm
+  - _self_
+
+training:
+  epochs: 5

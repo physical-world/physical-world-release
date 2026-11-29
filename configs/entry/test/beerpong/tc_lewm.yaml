@@ -1,0 +1,14 @@
+# @package _global_
+# BeerPong TC-LeWM: evaluation of the released model (python test.py beerpong/tc_lewm).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /test
+  - /evaluation/beerpong
+  - _self_
+
+checkpoint:
+  model: checkpoints/beerpong/tc_lewm/model.pth
+  config: checkpoints/beerpong/tc_lewm/model_config.yaml
+  decoder: checkpoints/beerpong/tc_lewm/decoder.pth

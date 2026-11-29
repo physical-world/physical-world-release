@@ -1,0 +1,13 @@
+# @package _global_
+# BeerPong physics estimator: training configuration (python train.py beerpong/estimator).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /training/context_donors/beerpong
+  - /method/estimator
+  - /trainer/estimator
+  - _self_
+
+training:
+  epochs: 5

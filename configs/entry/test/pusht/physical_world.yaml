@@ -1,0 +1,19 @@
+# @package _global_
+# PushT PhysiCalWorld: evaluation of the released model (python test.py pusht/physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/pusht
+  - /test
+  - /evaluation/pusht
+  - _self_
+
+checkpoint:
+  model: checkpoints/pusht/physical_world/model.pth
+  config: checkpoints/pusht/physical_world/model_config.yaml
+
+planning:
+  search:
+    # Planning cost weight of the released results.
+    alpha: 0.101689836414

@@ -1,0 +1,50 @@
+# @package _global_
+# BeerPong: the evaluation protocols of every model, composed by the evaluation configurations
+# (configs/entry/test/beerpong/*.yaml); the values shared by every environment are in configs/evaluation/common.yaml.
+defaults:
+  - /evaluation/common
+  - /context/beerpong
+  - _self_
+
+# Context clips of the evaluation: their donors.
+context:
+  eval:
+    min_episode_length_steps: 180
+
+# Evaluation targets (physicalworld/evaluation/targets.py).
+sampling:
+  target:
+    nonplanning: &target
+      min_episode_length_steps: 301
+    planning:
+      <<: *target
+      gt_replay_endpoint_limit_m: 0.001
+
+# Next-frame and rollout protocols (physicalworld/evaluation/nonplanning.py).
+nonplanning:
+  classes: {background: 0, ball: 1}
+  # Teacher forcing weights batches by size; IoU pools pixel counts; rollout image metrics pool the sequence.
+  pooled: true
+  # Fixed-horizon windows start from three observed frames, like the open-loop rollouts.
+  rollout_initial_frames:
+    fixed_horizon: 3
+
+# Planning search and task (physicalworld/planning/).
+planning:
+  # BeerPong: one throw per target, executed as a whole episode.
+  search:
+    rounds: 1
+    horizon_tokens: 1
+    num_samples: 64
+    topk: 8
+    opt_steps: 8
+    # Weight of the proprioceptive term of the goal cost.
+    alpha: 0
+    # Candidates scored per model call; null: all at once. It changes floating-point results on the GPU only.
+    chunk_size: 8
+    check_before_first_round: false
+    group_by: wm_horizon_tokens
+  task:
+    throw_low: [2.5, 6.0]
+    throw_high: [3.0, 8.0]
+    video_fps: 100

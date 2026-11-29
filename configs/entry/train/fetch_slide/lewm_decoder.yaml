@@ -1,0 +1,15 @@
+# @package _global_
+# FetchSlide LeWM CLS decoder: training configuration (python train.py fetch_slide/lewm_decoder).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /method/lewm_decoder
+  - /trainer/lewm_decoder
+  - _self_
+
+training:
+  epochs: 10
+  frozen_model:
+    model: checkpoints/fetch_slide/lewm/model.pth
+    config: checkpoints/fetch_slide/lewm/model_config.yaml

@@ -1,0 +1,21 @@
+# @package _global_
+# PushT Prefix Context: evaluation of the released model (python test.py pusht/prefix_context).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/pusht
+  - /test
+  - /evaluation/pusht
+  - _self_
+
+checkpoint:
+  model: checkpoints/pusht/prefix_context/model.pth
+  config: checkpoints/pusht/prefix_context/model_config.yaml
+
+planning:
+  search:
+    # Planning cost weight of the released results.
+    alpha: 1
+    # The released results scored candidates in chunks of 16; null differs only in GPU rounding.
+    chunk_size: null

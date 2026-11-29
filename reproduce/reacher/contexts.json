@@ -1,12 +1,11 @@
 {
-  "ctx_set_hash": "487ee1937de1c5b8d07c881708794f2864c962b1aa4923473ae80a2e5a535f7e",
   "data_identity": "5cac71e577fe02c2ccb9a214557713d952551e17198e0cecfc2ed93dcf7c2554",
   "environment": "reacher",
   "geometry": {
-    "ctx_frameskip": 5,
-    "ctx_length": 60,
-    "fixed_start": null,
-    "min_episode_length": 60
+    "fixed_start_step": null,
+    "frames": 12,
+    "frameskip": 5,
+    "min_episode_length_steps": 60
   },
   "protocols": {
     "fixed_horizon": [
@@ -1518,6 +1517,5 @@
       }
     ]
   },
-  "split": "validation",
-  "split_identity": "fe0925fa7d86e2fd0e9eb6ab442c6de767bea05a0c1e0488904bba5893ab5e46"
+  "split": "validation"
 }

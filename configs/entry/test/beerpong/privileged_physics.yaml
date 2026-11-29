@@ -1,0 +1,14 @@
+# @package _global_
+# BeerPong Privileged Physics: evaluation of the released model (python test.py beerpong/privileged_physics).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/beerpong
+  - /test
+  - /evaluation/beerpong
+  - _self_
+
+checkpoint:
+  model: checkpoints/beerpong/privileged_physics/model.pth
+  config: checkpoints/beerpong/privileged_physics/model_config.yaml

@@ -4,13 +4,9 @@
   "protocol": {
     "frameskip": 15,
     "gt_replay_endpoint_limit_m": 0.001,
-    "minimum_episode_length": 301,
-    "planning_num_hist": 1,
-    "required_outcome": "final_in_cup"
+    "min_episode_length_steps": 301
   },
   "split": "validation",
-  "split_identity": "6a632e9856f6ea24edee81e6488f9809daa23c13ab205f9221fff5208cffb88f",
-  "target_set_hash": "bda97f4a4ccd4337b6a2f7e814b8a1737f85cb547127478bdb43318ad9dc68f0",
   "targets": [
     {
       "contact_damping": 28.035655975341797,

@@ -1,0 +1,17 @@
+{
+  "methods": [
+    "vanilla",
+    "long_history",
+    "prefix_context",
+    "privileged_physics",
+    "estimated_physics",
+    "physical_world"
+  ],
+  "threads": 4,
+  "tf32": false,
+  "planning": {
+    "warmup": 1,
+    "repeats": 10,
+    "chunk_size": 8
+  }
+}

@@ -1,0 +1,14 @@
+# @package _global_
+# FetchSlide TSWM: evaluation of the released model (python test.py fetch_slide/tswm).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/fetch_slide
+  - /test
+  - /evaluation/fetch_slide
+  - _self_
+
+checkpoint:
+  model: checkpoints/fetch_slide/tswm/model.pth
+  config: checkpoints/fetch_slide/tswm/model_config.yaml

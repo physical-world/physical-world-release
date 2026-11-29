@@ -1,0 +1,15 @@
+# @package _global_
+# Physics estimator: the Context encoder followed by a small regressor of the physical parameters.
+defaults:
+  - /method/context_encoder
+  - _self_
+
+model_cfg:
+  method: estimator
+  environment: ${environment}
+  frameskip: ${frameskip}
+  img_size: 224
+  context:
+    frames: ${context.frames}
+    min_frames: null
+  regressor_hidden_dim: 64

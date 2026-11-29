@@ -1,0 +1,9 @@
+# @package _global_
+# CLS image decoder of a frozen LeWM; its input width and image size are those of the frozen model.
+model_cfg:
+  method: lewm_decoder
+  hidden_dim: 512
+  depth: 3
+  heads: 8
+  mlp_ratio: 4
+  patch_size: 16

@@ -1,0 +1,14 @@
+# @package _global_
+# Reacher LeWM PhysiCalWorld: evaluation of the released model (python test.py reacher/lewm_physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /test
+  - /evaluation/reacher
+  - _self_
+
+checkpoint:
+  model: checkpoints/reacher/lewm_physical_world/model.pth
+  config: checkpoints/reacher/lewm_physical_world/model_config.yaml
+  decoder: checkpoints/reacher/lewm_physical_world/decoder.pth

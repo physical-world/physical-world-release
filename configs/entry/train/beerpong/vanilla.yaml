@@ -1,0 +1,12 @@
+# @package _global_
+# BeerPong Vanilla: training configuration (python train.py beerpong/vanilla).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /method/vanilla
+  - /trainer/dinowm
+  - _self_
+
+training:
+  epochs: 5

@@ -1,0 +1,23 @@
+# @package _global_
+# PushT TSWM: evaluation of the released model (python test.py pusht/tswm).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/pusht
+  - /test
+  - /evaluation/pusht
+  - _self_
+
+checkpoint:
+  model: checkpoints/pusht/tswm/model.pth
+  config: checkpoints/pusht/tswm/model_config.yaml
+
+# The released TSWM protocol: one fixed-horizon window per episode.
+nonplanning:
+  windows_per_episode: 1
+
+planning:
+  search:
+    # Planning cost weight of the released results.
+    alpha: 1

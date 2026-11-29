@@ -1,0 +1,19 @@
+# @package _global_
+# PushT Vanilla: evaluation of the released model (python test.py pusht/vanilla).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/pusht
+  - /test
+  - /evaluation/pusht
+  - _self_
+
+checkpoint:
+  model: checkpoints/pusht/vanilla/model.pth
+  config: checkpoints/pusht/vanilla/model_config.yaml
+
+planning:
+  search:
+    # Planning cost weight of the released results.
+    alpha: 0.399475074694

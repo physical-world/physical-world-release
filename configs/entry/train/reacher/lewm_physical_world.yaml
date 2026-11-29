@@ -1,0 +1,15 @@
+# @package _global_
+# Reacher LeWM PhysiCalWorld: training configuration (python train.py reacher/lewm_physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /training/context_donors/reacher
+  - /method/lewm_physical_world
+  - /trainer/lewm
+  - _self_
+
+training:
+  epochs: 20
+  batch_size: 32
+  gradient_accumulation_steps: 4

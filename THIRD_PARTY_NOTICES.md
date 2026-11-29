@@ -5,7 +5,7 @@ PhysiCalWorld includes code adapted from the projects below. Each is distributed
 Components that ship with their own license files:
 
 - `third_party/lpipsPyTorch/`: LPIPS implementation from [lpips-pytorch](https://github.com/S-aiueo32/lpips-pytorch), BSD 2-Clause License (see `third_party/lpipsPyTorch/LICENSE`).
-- `env/assets/beerpong/`: BeerPong MJCF and meshes from [fancy_gym](https://github.com/ALRhub/fancy_gym), MIT License (see `env/assets/beerpong/LICENSE`).
+- `physicalworld/env/assets/beerpong/`: BeerPong MJCF and meshes from [fancy_gym](https://github.com/ALRhub/fancy_gym), MIT License (see `physicalworld/env/assets/beerpong/LICENSE`).
 
 ## DINO-WM
 
@@ -13,8 +13,8 @@ Source: https://github.com/gaoyuezhou/dino_wm
 
 Adapted in this repository:
 
-- `models/visual_world_model.py`, `models/vit.py`, `models/vqvae.py`, `models/proprio.py`, `models/dino.py`: world model, predictor, decoder and embedding components
-- `env/pusht.py`: Push-T environment
+- `physicalworld/models/visual_world_model.py`, `physicalworld/models/vit.py`, `physicalworld/models/vqvae.py`, `physicalworld/models/proprio.py`, `physicalworld/models/dino.py`: world model, predictor, decoder and embedding components
+- `physicalworld/env/pusht.py`: Push-T environment
 
 ```
 MIT License
@@ -46,7 +46,7 @@ Source: https://github.com/agentic-learning-ai-lab/temporal-straightening
 
 Adapted in this repository:
 
-- `models/tswm/`: TS-WM model components used to load and evaluate the TS-WM baseline
+- `physicalworld/models/tswm/`: TS-WM model components used to load and evaluate the TS-WM baseline
 
 ```
 MIT License
@@ -78,7 +78,7 @@ Source: https://github.com/lucas-maes/le-wm
 
 Adapted in this repository:
 
-- `models/lewm/`: LeWM JEPA, predictor, conditioning, decoder and SIGReg components
+- `physicalworld/models/lewm/`: LeWM JEPA, predictor, conditioning, decoder and SIGReg components
 
 ```
 MIT License
@@ -110,7 +110,7 @@ Source: https://github.com/galilai-group/stable-worldmodel
 
 Adapted in this repository:
 
-- `models/lewm/sigreg.py`, `models/lewm/conditioning.py`, `models/lewm/projector.py`, `models/lewm/embedding.py`: LeWM building blocks
+- `physicalworld/models/lewm/sigreg.py`, `physicalworld/models/lewm/conditioning.py`, `physicalworld/models/lewm/projector.py`, `physicalworld/models/lewm/embedding.py`: LeWM building blocks
 
 ```
 MIT License
@@ -142,8 +142,8 @@ Source: https://github.com/real-stanford/diffusion_policy
 
 Adapted in this repository:
 
-- `models/pusht_context/dp_resnet.py`: ResNet image encoder with GroupNorm and keypoint pooling
-- `env/pusht.py`: Push-T environment (via DINO-WM)
+- `physicalworld/models/physical_world/dp_resnet.py`: ResNet image encoder with GroupNorm and keypoint pooling
+- `physicalworld/env/pusht.py`: Push-T environment (via DINO-WM)
 
 ```
 MIT License

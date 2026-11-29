@@ -1,0 +1,14 @@
+# @package _global_
+# BeerPong Vanilla: evaluation of the released model (python test.py beerpong/vanilla).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/beerpong
+  - /test
+  - /evaluation/beerpong
+  - _self_
+
+checkpoint:
+  model: checkpoints/beerpong/vanilla/model.pth
+  config: checkpoints/beerpong/vanilla/model_config.yaml

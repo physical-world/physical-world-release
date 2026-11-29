@@ -1,0 +1,13 @@
+# @package _global_
+# Reacher TSWM: training configuration (python train.py reacher/tswm).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /method/tswm
+  - /trainer/dinowm
+  - /training/tswm
+  - _self_
+
+training:
+  epochs: 20

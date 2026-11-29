@@ -1,0 +1,13 @@
+# @package _global_
+# BeerPong Long History: training configuration (python train.py beerpong/long_history).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /method/long_history
+  - /trainer/dinowm
+  - /training/long_history
+  - _self_
+
+training:
+  epochs: 5

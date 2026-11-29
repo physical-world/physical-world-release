@@ -1,0 +1,20 @@
+# @package _global_
+# PushT PhysiCalWorld: training configuration (python train.py pusht/physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/pusht
+  - /training/context_donors/pusht
+  - /method/physical_world
+  - /trainer/dinowm
+  - /training/physical_world
+  - _self_
+
+model_cfg:
+  proprio:
+    emb_dim: 10
+    tubelet_size: 1
+    loss_weight: 0.5
+
+training:
+  epochs: 10

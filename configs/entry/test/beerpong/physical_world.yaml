@@ -1,0 +1,14 @@
+# @package _global_
+# BeerPong PhysiCalWorld: evaluation of the released model (python test.py beerpong/physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/beerpong
+  - /test
+  - /evaluation/beerpong
+  - _self_
+
+checkpoint:
+  model: checkpoints/beerpong/physical_world/model.pth
+  config: checkpoints/beerpong/physical_world/model_config.yaml

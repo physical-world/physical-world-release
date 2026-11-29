@@ -1,0 +1,8 @@
+# @package _global_
+# LeWM.
+defaults:
+  - /method/lewm_base
+  - _self_
+
+model_cfg:
+  method: lewm

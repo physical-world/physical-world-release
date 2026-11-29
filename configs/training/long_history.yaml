@@ -1,0 +1,5 @@
+# @package _global_
+# Training of DINO-WM Long History: the same effective batch of 48 windows, in micro-batches of 12.
+training:
+  batch_size: 12
+  gradient_accumulation_steps: 4

@@ -1,0 +1,16 @@
+# @package _global_
+# BeerPong Estimated Physics: evaluation only. The Privileged Physics model receives the physics that the
+# estimator infers from each target's Context clip.
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/beerpong
+  - /test
+  - /evaluation/beerpong
+  - _self_
+
+checkpoint:
+  model: checkpoints/beerpong/privileged_physics/model.pth
+  config: checkpoints/beerpong/privileged_physics/model_config.yaml
+  estimator: checkpoints/beerpong/estimated_physics/estimator.pth

@@ -1,0 +1,14 @@
+# @package _global_
+# FetchSlide Vanilla: evaluation of the released model (python test.py fetch_slide/vanilla).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/fetch_slide
+  - /test
+  - /evaluation/fetch_slide
+  - _self_
+
+checkpoint:
+  model: checkpoints/fetch_slide/vanilla/model.pth
+  config: checkpoints/fetch_slide/vanilla/model_config.yaml

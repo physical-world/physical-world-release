@@ -1,0 +1,27 @@
+# @package _global_
+# Training of TSWM, as in the original TSWM recipe.
+training:
+  num_workers: 8
+  mixed_precision: bf16
+  # The original TSWM does not clip gradients.
+  gradient_clip: .inf
+  # TSWM trains its encoder, so it trains its own decoder.
+  decoder_checkpoint: null
+  optimizers:
+    predictor:
+      type: AdamW
+      lr: 5.0e-4
+      weight_decay: 0.01
+    embeddings:
+      type: AdamW
+      lr: 5.0e-4
+      weight_decay: 0.01
+    decoder:
+      type: Adam
+      lr: 3.0e-4
+      weight_decay: 0.0
+    # The projector and aggregator of the encoder; the DINOv2 backbone stays frozen.
+    encoder:
+      type: Adam
+      lr: 1.0e-5
+      weight_decay: 0.0

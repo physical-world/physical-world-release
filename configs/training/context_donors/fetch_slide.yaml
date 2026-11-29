@@ -1,0 +1,12 @@
+# @package _global_
+# FetchSlide: the Context clips of training and their donors, composed by the training configurations of
+# the models that take clips; the evaluation donors are in configs/evaluation/fetch_slide.yaml.
+defaults:
+  - /context/fetch_slide
+  - _self_
+
+context:
+  train:
+    min_episode_length_steps: 40
+    # Whether a target's donor is its own episode, outside the training window.
+    same_episode: false

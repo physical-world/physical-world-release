@@ -1,0 +1,15 @@
+# @package _global_
+# Reacher Prefix Context: training configuration (python train.py reacher/prefix_context).
+defaults:
+  - /hydra
+  - /base
+  - /env/reacher
+  - /training/context_donors/reacher
+  - /method/prefix_context
+  - /trainer/dinowm
+  - _self_
+
+training:
+  epochs: 12
+  batch_size: 12
+  gradient_accumulation_steps: 4

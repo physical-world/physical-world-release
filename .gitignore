@@ -24,6 +24,6 @@ deprecated/
 /runme/
 # Local release task notes.
 /todo/
-# Local read-only collection assets.
-env/collect/assets/*.pt
 tests/
+reference/
+*.log

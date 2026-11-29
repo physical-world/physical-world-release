@@ -1,0 +1,14 @@
+# @package _global_
+# BeerPong TC-LeWM PhysiCalWorld: evaluation of the released model (python test.py beerpong/tc_lewm_physical_world).
+defaults:
+  - /hydra
+  - /base
+  - /env/beerpong
+  - /test
+  - /evaluation/beerpong
+  - _self_
+
+checkpoint:
+  model: checkpoints/beerpong/tc_lewm_physical_world/model.pth
+  config: checkpoints/beerpong/tc_lewm_physical_world/model_config.yaml
+  decoder: checkpoints/beerpong/tc_lewm_physical_world/decoder.pth

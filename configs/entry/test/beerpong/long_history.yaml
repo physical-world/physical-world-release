@@ -1,0 +1,14 @@
+# @package _global_
+# BeerPong Long History: evaluation of the released model (python test.py beerpong/long_history).
+defaults:
+  - /hydra
+  - /base
+  - /dino
+  - /env/beerpong
+  - /test
+  - /evaluation/beerpong
+  - _self_
+
+checkpoint:
+  model: checkpoints/beerpong/long_history/model.pth
+  config: checkpoints/beerpong/long_history/model_config.yaml

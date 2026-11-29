@@ -1,0 +1,14 @@
+# @package _global_
+# PhysiCalWorld: DINO-WM conditioned on the token of an encoded Context clip.
+defaults:
+  - /method/dinowm_base
+  - /method/context_encoder
+  - _self_
+
+model_cfg:
+  method: physical_world
+  context:
+    # Frames per clip, one token each (the longest clip for variable-length clips).
+    frames: ${context.frames}
+    # Variable-length clips: frames of the shortest clip; null: fixed-length clips.
+    min_frames: null

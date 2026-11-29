@@ -1,7 +1,0 @@
-defaults:
-  - train_tswm
-  - override assets@_global_: beerpong_tswm
-  - _self_
-
-training:
-  epochs: 5

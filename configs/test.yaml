@@ -1,0 +1,40 @@
+# @package _global_
+# Run options of test.py. The evaluation protocols are in configs/evaluation/.
+
+# nonplanning or planning.
+workflow: ???
+device: cuda
+eval_seed: 42
+# Targets: a manifest to replay, evaluated in full (default: sampling.num_targets targets sampled with target_seed).
+target_manifest: null
+target_seed: ${eval_seed}
+# Context clips: a manifest to replay (default: one clip per target sampled with context_seed).
+context_manifest: null
+context_seed: ${eval_seed}
+# Shorter clips in frames (one token each), for variable-length Context models only (model_cfg.context.min_frames set).
+context_frames: null
+# Training statistics (a normalization.pt) of a model trained on another collection; null: computed from
+# the evaluated collection, which equals the statistics of a model trained on it.
+normalization_path: null
+# Sample grids (nonplanning) or videos (planning) rendered, and a shard i/n of the planning targets.
+num_visualizations: 1
+target_shard: null
+# The model: each evaluation configuration (configs/entry/test/<environment>/<method>.yaml) names a released one;
+# give a run's files to evaluate another.
+checkpoint:
+  # Weights: a released model.pth or a run's model_<epoch>.pth.
+  model: ???
+  # The model's model_config.yaml.
+  config: ???
+  # LeWM: the CLS image decoder (a released decoder.pth or a decoder run's model_<epoch>.pth).
+  decoder: null
+  # Estimated physics: the physics estimator (estimator.pth).
+  estimator: null
+# Budgets of a reduced run (inspection=true), which evaluates one target.
+inspection_budget:
+  batch_size: 1
+  max_batches: 1
+  search:
+    num_samples: 4
+    topk: 2
+    opt_steps: 1

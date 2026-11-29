@@ -1,0 +1,34 @@
+# @package _global_
+# Training of the physics estimator (physicalworld/training/estimator_training.py).
+trainer: estimator
+training:
+  logging:
+    project: physical
+    mode: ${oc.env:WANDB_MODE,online}
+  # Every experiment sets its epoch count.
+  epochs: ???
+  # Windows per batch over all processes.
+  batch_size: 48
+  # Only 1 is supported.
+  gradient_accumulation_steps: 1
+  # Also seeds the fixed validation clips.
+  seed: 42
+  num_workers: 4
+  mixed_precision: "no"
+  # Largest global gradient norm (.inf: no clipping).
+  gradient_clip: 1.0
+  # Whether the partial last training batch is dropped.
+  drop_last: false
+  # Train on the CPU; the GPUs come from CUDA_VISIBLE_DEVICES or accelerate launch.
+  cpu: false
+  # An estimator model_<epoch>.pth that initializes this run.
+  init_from: null
+  # A run's state_epoch_<N>/ directory to continue in that run.
+  resume_from: null
+  optimizers:
+    model:
+      type: AdamW
+      lr: 1.0e-4
+      weight_decay: 0.01
+  # One sample per window of this many frames: num_hist + num_pred of the world model it serves.
+  window_frames: 4

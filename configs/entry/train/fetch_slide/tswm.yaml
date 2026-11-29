@@ -1,0 +1,13 @@
+# @package _global_
+# FetchSlide TSWM: training configuration (python train.py fetch_slide/tswm).
+defaults:
+  - /hydra
+  - /base
+  - /env/fetch_slide
+  - /method/tswm
+  - /trainer/dinowm
+  - /training/tswm
+  - _self_
+
+training:
+  epochs: 5
