@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
+from omegaconf import OmegaConf
 import torch
 
 from physicalworld.datasets.physics import physics_observation
@@ -61,7 +62,7 @@ def export_planning(model: torch.nn.Module, task: PlanningTask, targets: Mapping
     target with the task's arrays and the executed model actions
     (``execution``), and one ``target_<index>.mp4`` for each of the first
     ``num_visualizations`` targets that were planned. The result holds the run
-    description, the search settings, the summary of :func:`summarize` and one
+    description, the search and task settings, the summary of :func:`summarize` and one
     record of :func:`episode_record` per planned target under ``per_target``.
 
     Args:
@@ -119,7 +120,8 @@ def export_planning(model: torch.nn.Module, task: PlanningTask, targets: Mapping
     finally:
         for episode in episodes:
             task.close(episode)
-    summary = dict(metadata, seed=seed, search=dict(search), inspection=inspection,
+    summary = dict(metadata, seed=seed, search=dict(search), task=OmegaConf.to_container(task.config, resolve=True),
+                   inspection=inspection,
                    shard=None if shard is None else dict(index=shard[0], count=shard[1]),
                    **summarize(records, search['rounds']), per_target=records)
     with (output / '0_result_planning.json').open('x') as stream:

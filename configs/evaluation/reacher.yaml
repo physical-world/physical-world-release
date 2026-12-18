@@ -48,4 +48,5 @@ planning:
     control_low: -1.0
     control_high: 1.0
     success_threshold_deg: 10.0
+    start_velocity: zero
     video_fps: 25

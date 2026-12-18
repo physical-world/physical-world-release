@@ -27,12 +27,16 @@ class ReacherPlanningTask(PlanningTask):
     both joint angles, without wrapping, are within ``success_threshold_deg``
     degrees of the goal state.
 
-    Config keys: ``control_low``, ``control_high``, ``success_threshold_deg``
-    and ``video_fps``.
+    Config keys: ``control_low``, ``control_high``, ``success_threshold_deg``,
+    ``start_velocity`` and ``video_fps``. ``start_velocity`` is ``'zero'`` to
+    start from the recorded joint angles at rest, or ``'recorded'`` to keep the
+    recorded joint velocities.
     """
 
     def __init__(self, collection, normalization, image_size, frameskip, config):
         super().__init__(collection, normalization, image_size, frameskip, config)
+        if config.start_velocity not in ('zero', 'recorded'):
+            raise ValueError(f'start_velocity must be zero or recorded, not {config.start_velocity!r}')
         self.proposal_dim = frameskip * len(normalization['action_mean'])
 
     def raw_actions(self, execution: torch.Tensor) -> torch.Tensor:
@@ -47,7 +51,10 @@ class ReacherPlanningTask(PlanningTask):
         goal_state = episode['state'][target['goal_row']]
         goal = self.observation(episode['rgb'][target['goal_row']:target['goal_row'] + 1], goal_state[None])
         env = ReacherEnv(episode['physics'], render_size=self.image_size)
-        rgb, state = env.reset(episode['state'][target['current_row']])
+        start = np.array(episode['state'][target['current_row']], copy=True)
+        if self.config.start_velocity == 'zero':
+            start[2:] = 0
+        rgb, state = env.reset(start)
         return Episode(target=target, env=env, initial=self.observation(rgb[None], state[None]), goal=goal,
                        rgb=rgb, state=state, goal_state=goal_state)
 
